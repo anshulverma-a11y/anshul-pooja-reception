@@ -164,17 +164,18 @@
   .overlay .sub { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
   .game-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
   .hint { font-size: 12px; color: var(--muted); margin: 0; }
-  .win-msg { font-style: italic; font-size: 15px; color: #6b4e29; margin: 0; display: none; }
-  .win-msg.show { display: block; }
+  .win-msg { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 17px; color: #8b3541; margin: 0; display: none; text-align: center; width: 100%; }
+  .win-msg.show { display: block; animation: yesGlow 1.8s ease-in-out infinite alternate; }
+  @keyframes yesGlow { from { text-shadow: 0 0 2px rgba(185, 126, 70, .1); } to { text-shadow: 0 0 10px rgba(185, 126, 70, .42); } }
+  .game-bottom { flex-wrap: wrap; justify-content: center; }
   .jump-btn { border: 1px solid rgba(169, 134, 60, 0.35); background: #fcf9f1; color: var(--muted); font-family: "Cormorant Garamond", serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; padding: 7px 16px; cursor: pointer; }
 
-  /* .pdf-fab { position: fixed; right: 18px; bottom: 18px; z-index: 40; box-shadow: 0 8px 22px rgba(71, 57, 40, 0.18); } */
 
   @page { size: 5in 7in; margin: 0; }
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body { background: none !important; margin: 0; padding: 0; }
-    body::after, .petals, .countdown, .game-box, .card-actions, .pdf-fab { display: none !important; }
+    body::after, .petals, .countdown, .game-box, .card-actions { display: none !important; }
     main { max-width: none; margin: 0; padding: 0; }
     .invite-card { width: 5in; height: 7in; max-width: none; margin: 0; box-shadow: none; border: none; padding: 1.05in 0.65in 0.85in; }
   }
@@ -225,7 +226,7 @@
     <div class="game-top">
       <h2 class="game-name">Run to Pooja</h2>
       <div class="hud">
-        <span>Distance to Pooja</span>
+        <span>Hurdles cleared</span>
         <div class="track" aria-hidden="true"><div class="track-fill" id="trackFill"></div></div>
         <span id="hurdleLabel">Hurdles: 0/8</span>
       </div>
@@ -235,7 +236,7 @@
       <canvas id="gameCanvas"></canvas>
       <div class="overlay" id="overlay">
         <p id="overlayTitle">Run to Pooja</p>
-        <div class="sub" id="overlaySub">Randomized hurdles · Hold to jump higher · Down/S to drop</div>
+        <div class="sub" id="overlaySub">20 random hurdles · Jump to dodge · Then celebrate together!</div>
         <button class="btn btn-gold" id="overlayPlay" type="button">Play</button>
       </div>
     </div>
@@ -248,12 +249,9 @@
   </section>
 </main>
 
-<!-- <button class="btn btn-outline pdf-fab" id="pdfBtn" type="button">Save PDF</button> -->
 
 <script>
 (function () {
-  // document.getElementById('pdfBtn').addEventListener('click', () => window.print());
-
   document.getElementById('calBtn').addEventListener('click', () => {
     const ics = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
@@ -317,7 +315,7 @@
   const hint = document.getElementById('hint');
   const winMsg = document.getElementById('winMsg');
 
-  const GOAL = 8, GRAVITY = 1700, FAST_FALL = 3500, JUMP_VEL = -575;
+  const GOAL = 20, GRAVITY = 1700, FAST_FALL = 3500, JUMP_VEL = -575;
   let width = 490, height = 165, groundY = 136;
   let state = 'idle', speed = 265, time = 0, cleared = 0, best = 0;
   let spawnTimer = 0.7, lastTime = 0, fastFall = false, lastType = '';
@@ -325,6 +323,7 @@
   const arch = { x: 560, targetX: 375 };
   const bride = { x: 575, y: 136 };
   let hurdles = [];
+  let hearts = [];
 
   function resize() {
     const r = stage.getBoundingClientRect();
@@ -340,43 +339,52 @@
   window.addEventListener('resize', resize); resize();
 
   function updateHud() {
-    const pct = state === 'together' ? 100 : Math.min(100, Math.round((cleared / GOAL) * 100));
-    trackFill.style.width = pct + '%';
+    trackFill.style.width = `${Math.min(100, (cleared / GOAL) * 100)}%`;
     hurdleLabel.textContent = `Hurdles: ${Math.min(cleared, GOAL)}/${GOAL}${best ? ` · Best ${best}` : ''}`;
   }
 
   function startGame() {
     state = 'playing'; speed = width < 440 ? 235 : 275; time = 0; cleared = 0;
-    spawnTimer = 0.55 + Math.random() * 0.35; lastTime = performance.now(); fastFall = false; lastType = '';
+    spawnTimer = 0.8 + Math.random() * 0.55; lastTime = performance.now(); fastFall = false; lastType = '';
     groom.x = Math.min(78, width * 0.16); groom.y = groundY; groom.vy = 0; groom.grounded = true;
-    arch.x = width + 110; bride.x = arch.x + 18; hurdles = [];
+    bride.x = width - 54; bride.y = groundY; hurdles = []; hearts = [];
+    arch.x = width * 0.66;
     updateHud(); overlay.classList.add('hidden'); winMsg.classList.remove('show'); hint.style.display = 'block'; jumpBtn.textContent = 'Jump';
   }
 
   function pickType() {
     const pool = [
-      { t: 'gift', w: 26 }, { t: 'urn', w: 22 },
-      { t: 'double_gift', w: cleared >= 2 ? 18 : 6 },
-      { t: 'garland', w: cleared >= 3 ? 20 : 0 }
-    ].filter(x => x.w > 0 && x.t !== lastType);
-    const total = pool.reduce((s, x) => s + x.w, 0);
-    let r = Math.random() * total;
-    for (const item of pool) { r -= item.w; if (r <= 0) { lastType = item.t; return item.t; } }
+      { t: 'gift', w: 22 }, { t: 'urn', w: 19 },
+      { t: 'garland', w: 14 }, { t: 'dhol', w: 14 },
+      { t: 'marigold', w: 16 }, { t: 'diya', w: 15 }
+    ].filter(x => x.t !== lastType);
+    const total = pool.reduce((sum, item) => sum + item.w, 0);
+    let roll = Math.random() * total;
+    for (const item of pool) {
+      roll -= item.w;
+      if (roll <= 0) { lastType = item.t; return item.t; }
+    }
     return 'gift';
   }
 
   function spawnHurdle() {
-    const t = pickType(), diff = Math.min(1, cleared / GOAL);
-    if (t === 'double_gift') hurdles.push({ x: width + 20, w: 42, h: 24, offset: 0, t, passed: false });
-    else if (t === 'garland') hurdles.push({ x: width + 20, w: 32, h: 18, offset: 36 + Math.random() * 8, t, passed: false });
-    else hurdles.push({ x: width + 20, w: 22, h: 22 + Math.random() * 8, offset: 0, t, passed: false });
-    const minGap = Math.max(150, speed * (0.56 - diff * 0.1));
-    spawnTimer = (minGap + Math.random() * (125 + Math.random() * 110)) / speed;
+    const t = pickType();
+    const sizes = {
+      gift: [22, 24], urn: [22, 26], garland: [24, 16],
+      dhol: [25, 23], marigold: [22, 21], diya: [22, 18]
+    };
+    const [w, h] = sizes[t];
+    const offset = t === 'garland' ? 38 + Math.random() * 8 : 0;
+    hurdles.push({ x: width + 24, w, h, offset, t, passed: false });
+    const difficulty = Math.min(1, cleared / 35);
+    const minGap = Math.max(158, speed * (0.72 - difficulty * 0.12));
+    spawnTimer = (minGap + Math.random() * (150 + Math.random() * 130)) / speed;
   }
 
   function trigger() {
-    if (state === 'idle' || state === 'gameover' || state === 'together') { startGame(); return; }
-    if ((state === 'playing' || state === 'approach') && groom.grounded) { groom.vy = JUMP_VEL; groom.grounded = false; fastFall = false; }
+    if (state === 'idle' || state === 'gameover') { startGame(); return; }
+    if (state === 'together') return;
+    if (state === 'playing' && groom.grounded) { groom.vy = JUMP_VEL; groom.grounded = false; fastFall = false; }
   }
   function release() { if (groom.vy < -210) groom.vy *= 0.58; }
 
@@ -390,7 +398,7 @@
     if (e.target.tagName === 'A') return;
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
       if (state !== 'idle' || document.activeElement === stage) { e.preventDefault(); if (!e.repeat) trigger(); }
-    } else if ((e.code === 'ArrowDown' || e.code === 'KeyS') && (state === 'playing' || state === 'approach')) {
+    } else if ((e.code === 'ArrowDown' || e.code === 'KeyS') && state === 'playing') {
       e.preventDefault(); fastFall = true; if (!groom.grounded && groom.vy < 260) groom.vy = 260;
     }
   });
@@ -400,104 +408,295 @@
   });
 
   function drawScenery() {
-    const sun = ctx.createRadialGradient(width * 0.62, 42, 6, width * 0.62, 42, 74);
-    sun.addColorStop(0, 'rgba(229, 203, 133, 0.55)'); sun.addColorStop(1, 'rgba(229, 203, 133, 0)');
-    ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(width * 0.62, 42, 74, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(214, 194, 152, 0.35)';
-    ctx.beginPath(); ctx.arc(width * 0.44, groundY, 22, Math.PI, 0); ctx.arc(width * 0.49, groundY, 15, Math.PI, 0); ctx.arc(width * 0.85, groundY, 26, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = 'rgba(196, 173, 126, 0.35)'; ctx.fillRect(0, groundY, width, height - groundY);
-    ctx.strokeStyle = 'rgba(169, 134, 60, 0.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(width, groundY); ctx.stroke();
+    // Calm, uncluttered ivory backdrop with a simple warm ground line.
+    const sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#fffdf7');
+    sky.addColorStop(.78, '#f8f1e4');
+    sky.addColorStop(1, '#eee2ca');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, height);
+
+    // A faint horizon glow adds depth without competing with the characters.
+    const glow = ctx.createRadialGradient(width * .52, groundY - 45, 8, width * .52, groundY - 45, width * .48);
+    glow.addColorStop(0, 'rgba(255,255,255,.42)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, groundY);
+
+    ctx.fillStyle = '#e9dcc0';
+    ctx.fillRect(0, groundY, width, height - groundY);
+    ctx.fillStyle = '#cdb98f';
+    ctx.fillRect(0, groundY, width, 2);
   }
 
   function drawHurdle(h) {
-    const top = groundY - h.offset - h.h; ctx.save();
-    if (h.t === 'garland') {
-      ctx.strokeStyle = 'rgba(169, 134, 60, 0.6)'; ctx.beginPath(); ctx.moveTo(h.x + 4, 0); ctx.lineTo(h.x + 4, top); ctx.moveTo(h.x + h.w - 4, 0); ctx.lineTo(h.x + h.w - 4, top); ctx.stroke();
-      ctx.fillStyle = '#8b4d52'; ctx.fillRect(h.x, top, h.w, h.h);
+    const x = h.x, y = groundY - h.offset - h.h;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.shadowColor = 'rgba(70, 43, 25, .18)';
+    ctx.shadowBlur = 5; ctx.shadowOffsetY = 3;
+
+    if (h.t === 'gift') {
+      const count = 1;
+      for (let i = 0; i < count; i++) {
+        const gx = i * 21;
+        ctx.fillStyle = i ? '#9b3542' : '#c49a48';
+        ctx.fillRect(gx, 5, 21, h.h - 5);
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#f6dfaa'; ctx.fillRect(gx + 8, 5, 5, h.h - 5);
+        ctx.fillRect(gx, 10, 21, 4);
+        ctx.strokeStyle = '#f6dfaa'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(gx + 7, 4, 5, 3, -.5, 0, Math.PI * 2);
+        ctx.ellipse(gx + 14, 4, 5, 3, .5, 0, Math.PI * 2); ctx.stroke();
+      }
     } else if (h.t === 'urn') {
-      ctx.fillStyle = '#9e6b43'; ctx.beginPath(); ctx.ellipse(h.x + h.w / 2, top + h.h * 0.62, h.w * 0.42, h.h * 0.38, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#dfc47e'; ctx.fillRect(h.x + h.w * 0.28, top + 2, h.w * 0.44, 4);
-    } else {
-      ctx.fillStyle = '#fbf7ee'; ctx.strokeStyle = '#b59247'; ctx.fillRect(h.x, top, h.w, h.h); ctx.strokeRect(h.x, top, h.w, h.h);
-      ctx.fillStyle = '#c89b46'; ctx.fillRect(h.x + h.w * 0.5 - 2, top, 4, h.h);
-      if (h.t === 'double_gift') ctx.fillRect(h.x + h.w * 0.2, top, 3, h.h);
+      ctx.fillStyle = '#a75c3c'; ctx.beginPath();
+      ctx.moveTo(5, 4); ctx.quadraticCurveTo(-1, 15, 6, h.h - 2);
+      ctx.quadraticCurveTo(12, h.h + 3, 19, h.h - 2);
+      ctx.quadraticCurveTo(26, 15, 19, 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e4c477'; ctx.fillRect(3, 3, 19, 5);
+      ctx.fillRect(7, h.h - 5, 11, 4);
+      ctx.fillStyle = '#6f392f'; ctx.fillRect(9, 10, 7, 3);
+    } else if (h.t === 'garland') {
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#a77b32'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(3, -42); ctx.lineTo(3, 2); ctx.moveTo(h.w - 3, -42); ctx.lineTo(h.w - 3, 2); ctx.stroke();
+      for (let i = 0; i < 5; i++) {
+        ctx.fillStyle = ['#b84948', '#e3bd62', '#66814e'][i % 3];
+        ctx.beginPath(); ctx.arc(5 + i * 7, 5 + Math.sin(i) * 2, 5, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (h.t === 'dhol') {
+      ctx.fillStyle = '#9b4d35'; ctx.beginPath(); ctx.roundRect(2, 5, 30, 18, 8); ctx.fill();
+      ctx.strokeStyle = '#e7c477'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(5, 14, 4, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(29, 14, 4, 9, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(9, 8); ctx.lineTo(25, 20); ctx.moveTo(9, 20); ctx.lineTo(25, 8); ctx.stroke();
+    } else if (h.t === 'marigold') {
+      for (let i = 0; i < 3; i++) {
+        const cx = 8 + i * 8, cy = 12 + (i % 2) * 2;
+        for (let p = 0; p < 8; p++) {
+          const a = p * Math.PI / 4;
+          ctx.fillStyle = p % 2 ? '#e5a52e' : '#f0c34e';
+          ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * 5, cy + Math.sin(a) * 5, 3, 4, a, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#8d512d'; ctx.beginPath(); ctx.arc(cx, cy, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (h.t === 'diya') {
+      ctx.fillStyle = '#b66b35'; ctx.beginPath();
+      ctx.moveTo(1, 12); ctx.quadraticCurveTo(13, 27, 25, 12); ctx.quadraticCurveTo(13, 18, 1, 12); ctx.fill();
+      ctx.fillStyle = '#f2bd4b'; ctx.beginPath();
+      ctx.moveTo(13, 12); ctx.bezierCurveTo(5, 5, 13, -2, 14, 2);
+      ctx.bezierCurveTo(22, 8, 16, 11, 13, 12); ctx.fill();
+      ctx.fillStyle = '#fff0b0'; ctx.beginPath(); ctx.arc(13, 10, 2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
 
   function drawArch(cx) {
-    ctx.save(); ctx.strokeStyle = '#b59247'; ctx.lineWidth = 2.6; ctx.beginPath();
-    ctx.moveTo(cx - 28, groundY); ctx.lineTo(cx - 28, groundY - 46); ctx.arc(cx, groundY - 46, 28, Math.PI, 0); ctx.lineTo(cx + 28, groundY); ctx.stroke();
-    ['#d89486', '#e5cb85', '#8b4d52', '#e5cb85', '#d89486'].forEach((c, i) => {
-      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(cx - 24 + i * 12, groundY - 73 + Math.abs(i - 2) * 3, 4, 0, Math.PI * 2); ctx.fill();
-    });
+    ctx.save();
+    ctx.strokeStyle = '#b78b43';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    // Broad, taller arch: both characters remain visibly beneath its canopy.
+    ctx.beginPath();
+    ctx.moveTo(cx - 49, groundY);
+    ctx.lineTo(cx - 49, groundY - 42);
+    ctx.quadraticCurveTo(cx - 49, groundY - 82, cx, groundY - 82);
+    ctx.quadraticCurveTo(cx + 49, groundY - 82, cx + 49, groundY - 42);
+    ctx.lineTo(cx + 49, groundY);
+    ctx.stroke();
+
+    // Delicate floral garland with tiny blossoms and hanging marigold accents.
+    for (let i = 0; i < 11; i++) {
+      const x = cx - 42 + i * 8.4;
+      const y = groundY - 73 + Math.abs(i - 5) * 1.1;
+      const colors = ['#c65b68', '#e7bd63', '#f1d9c4', '#8a9a69'];
+      for (let petal = 0; petal < 5; petal++) {
+        const a = petal * Math.PI * 2 / 5;
+        ctx.fillStyle = colors[(i + petal) % colors.length];
+        ctx.beginPath(); ctx.arc(x + Math.cos(a) * 3.1, y + Math.sin(a) * 3.1, 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#f7e5a7'; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+    // Small hanging floral tassels at both sides.
+    for (const side of [-1, 1]) {
+      ctx.strokeStyle = '#c49b56'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(cx + side * 43, groundY - 55); ctx.lineTo(cx + side * 43, groundY - 43); ctx.stroke();
+      ctx.fillStyle = '#d96d70'; ctx.beginPath(); ctx.arc(cx + side * 43, groundY - 41, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e7bd63'; ctx.beginPath(); ctx.arc(cx + side * 43, groundY - 36, 2, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
   }
 
   function drawGroom(x, footY, running, stumble) {
-    ctx.save(); ctx.translate(x, footY); if (stumble) ctx.rotate(-0.25);
-    const leg = running ? Math.sin(time * 15) * 5 : 0;
-    ctx.strokeStyle = '#473928'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-2.5, -12); ctx.lineTo(-3.5 - leg, 0); ctx.moveTo(2.5, -12); ctx.lineTo(3.5 + leg, 0); ctx.stroke();
-    ctx.fillStyle = '#fbf6ea'; ctx.strokeStyle = '#b59247'; ctx.fillRect(-6.5, -29, 13, 18); ctx.strokeRect(-6.5, -29, 13, 18);
-    ctx.fillStyle = '#8b4d52'; ctx.fillRect(-2, -29, 4, 18);
-    ctx.fillStyle = '#deb597'; ctx.beginPath(); ctx.arc(0, -34, 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#8b4d52'; ctx.fillRect(-6, -39, 12, 3.5); ctx.restore();
+    ctx.save(); ctx.translate(x, footY);
+    if (stumble) ctx.rotate(-.28);
+    const stride = running ? Math.sin(time * 17) * 5 : 0;
+    // Shoes and animated legs.
+    ctx.strokeStyle = '#49352a'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-3, -12); ctx.lineTo(-5 - stride, -1);
+    ctx.moveTo(3, -12); ctx.lineTo(5 + stride, -1); ctx.stroke();
+    ctx.fillStyle = '#4c3328'; ctx.beginPath(); ctx.ellipse(-6 - stride, -1, 5, 2.2, -.12, 0, Math.PI * 2);
+    ctx.ellipse(6 + stride, -1, 5, 2.2, .12, 0, Math.PI * 2); ctx.fill();
+
+    // Ivory sherwani with gold edging and red stole.
+    ctx.fillStyle = '#fff8e8'; ctx.strokeStyle = '#b68a43'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(-8, -31, 16, 21, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#9b3542'; ctx.beginPath(); ctx.moveTo(-3, -30); ctx.lineTo(3, -30);
+    ctx.lineTo(7, -10); ctx.lineTo(3, -10); ctx.lineTo(0, -24); ctx.lineTo(-4, -10); ctx.lineTo(-7, -10); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d2ad62'; ctx.fillRect(-1, -27, 2, 12);
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(2, -24 + i * 5, 1, 0, Math.PI * 2); ctx.fillStyle = '#b68a43'; ctx.fill(); }
+
+    // Head, hair, and a small traditional turban.
+    ctx.fillStyle = '#bd8663'; ctx.beginPath(); ctx.arc(0, -37, 5.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3c2923'; ctx.beginPath(); ctx.arc(0, -40, 5.4, Math.PI, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#9b3542'; ctx.beginPath(); ctx.ellipse(0, -43, 7, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e5c16e'; ctx.fillRect(-5, -44, 10, 1.5);
+    ctx.restore();
   }
 
   function drawBride(x, footY, stride) {
-    ctx.save(); ctx.translate(x, footY); ctx.translate(0, -Math.abs(Math.sin(stride)) * 2);
-    ctx.fillStyle = '#7d242e'; ctx.beginPath(); ctx.moveTo(-5, -24); ctx.lineTo(-10, 0); ctx.lineTo(10, 0); ctx.lineTo(5, -24); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#e5cb85'; ctx.fillRect(-9.5, -3, 19, 2.5);
-    ctx.fillStyle = '#e3b89a'; ctx.beginPath(); ctx.arc(0, -32, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(x, footY);
+    const step = Math.sin(stride) * 2.2;
+    // Soft ground shadow.
+    ctx.fillStyle = 'rgba(86,53,35,.13)'; ctx.beginPath(); ctx.ellipse(0, -1, 15, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Flowing dupatta behind her head and shoulders.
+    ctx.fillStyle = 'rgba(255,225,205,.88)'; ctx.strokeStyle = '#d7ad75'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-5, -39); ctx.quadraticCurveTo(-18, -31, -15, -7);
+    ctx.quadraticCurveTo(-13, -3, -9, -8); ctx.lineTo(-5, -29); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Blouse and graceful flared red lehenga.
+    ctx.fillStyle = '#9b3044'; ctx.beginPath(); ctx.roundRect(-7, -29, 14, 12, 4); ctx.fill();
+    ctx.fillStyle = '#e8c477'; ctx.fillRect(-7, -28, 14, 2);
+    ctx.fillStyle = '#a52f48'; ctx.beginPath(); ctx.moveTo(-5, -19);
+    ctx.quadraticCurveTo(-8, -11, -15, -1); ctx.quadraticCurveTo(0, 3, 15, -1);
+    ctx.quadraticCurveTo(8, -11, 5, -19); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#e7c16f'; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.moveTo(-14, -4); ctx.quadraticCurveTo(0, 0, 14, -4); ctx.stroke();
+    // Tiny gold motifs on the skirt.
+    for (let i = 0; i < 5; i++) {
+      const xx = -9 + i * 4.5;
+      ctx.fillStyle = '#f1d58c'; ctx.beginPath(); ctx.arc(xx, -9 + Math.abs(xx) * .18, 1.15, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Animated little feet.
+    ctx.strokeStyle = '#49352a'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-4, -2); ctx.lineTo(-5 - step, 0);
+    ctx.moveTo(4, -2); ctx.lineTo(5 + step, 0); ctx.stroke();
+    ctx.fillStyle = '#b78b43'; ctx.beginPath();
+    ctx.ellipse(-6 - step, 0, 3.8, 1.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(6 + step, 0, 3.8, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Neck, face, and soft hair framing.
+    ctx.fillStyle = '#bd8663'; ctx.fillRect(-2, -33, 4, 5);
+    ctx.fillStyle = '#bd8663'; ctx.beginPath(); ctx.arc(0, -38, 6.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#33231f'; ctx.beginPath(); ctx.arc(0, -40, 6.7, Math.PI, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-5, -37, 2.1, 0, Math.PI * 2); ctx.arc(5, -37, 2.1, 0, Math.PI * 2); ctx.fill();
+    // Eyes, smile and rosy cheeks.
+    ctx.fillStyle = '#39251f'; ctx.beginPath(); ctx.arc(-2.3, -38, .8, 0, Math.PI * 2); ctx.arc(2.3, -38, .8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d9827d'; ctx.beginPath(); ctx.arc(-4, -35.5, 1.3, 0, Math.PI * 2); ctx.arc(4, -35.5, 1.3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#7d3a39'; ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(0, -36, 2, .15, Math.PI - .15); ctx.stroke();
+
+    // Veil, maang tikka, earrings and necklace for a festive bridal finish.
+    ctx.fillStyle = 'rgba(255,235,218,.78)'; ctx.beginPath();
+    ctx.moveTo(-5, -43); ctx.quadraticCurveTo(0, -51, 6, -43); ctx.lineTo(12, -24);
+    ctx.quadraticCurveTo(2, -28, 5, -34); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#e7c16f'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(0, -39); ctx.stroke();
+    ctx.fillStyle = '#f0d17d'; ctx.beginPath(); ctx.arc(0, -39, 1.7, 0, Math.PI * 2);
+    ctx.arc(-7, -35, 1.4, 0, Math.PI * 2); ctx.arc(7, -35, 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#f0d17d'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, -29, 5, .2, Math.PI - .2); ctx.stroke();
+    ctx.restore();
   }
 
   function hit(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
 
   function update(dt) {
-    if (state === 'playing' || state === 'approach') {
-      time += dt; groom.vy += (fastFall ? FAST_FALL : GRAVITY) * dt; groom.y += groom.vy * dt;
+    if (state === 'playing') {
+      time += dt;
+      groom.vy += (fastFall ? FAST_FALL : GRAVITY) * dt;
+      groom.y += groom.vy * dt;
       if (groom.y >= groundY) { groom.y = groundY; groom.vy = 0; groom.grounded = true; fastFall = false; }
-      if (state === 'playing') {
-        spawnTimer -= dt; if (spawnTimer <= 0 && cleared < GOAL) spawnHurdle();
-        const gBox = { x: groom.x - 6, y: groom.y - 32, w: 12, h: 30 };
-        for (const h of hurdles) {
-          h.x -= speed * dt;
-          const hBox = { x: h.x + 3, y: groundY - h.offset - h.h + 3, w: h.w - 6, h: h.h - 4 };
-          if (hit(gBox, hBox)) {
-            state = 'gameover';
-            overlayTitle.textContent = `Missed hurdle ${cleared + 1}`;
-            overlaySub.textContent = `Speed ${Math.round(speed)}`;
-            overlayPlay.textContent = 'Play Again';
-            overlay.classList.remove('hidden'); jumpBtn.textContent = 'Retry';
-            break;
-          }
-          if (!h.passed && h.x + h.w < groom.x - 8) {
-            h.passed = true; cleared++; if (cleared > best) best = cleared;
-            speed = Math.min(420, speed + 11 + Math.random() * 4); updateHud();
-            if (cleared >= GOAL) state = 'approach';
-          }
+
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) spawnHurdle();
+
+      const gBox = { x: groom.x - 6, y: groom.y - 32, w: 12, h: 30 };
+      for (const h of hurdles) {
+        h.x -= speed * dt;
+        const hBox = { x: h.x + 3, y: groundY - h.offset - h.h + 3, w: h.w - 6, h: h.h - 4 };
+        if (hit(gBox, hBox)) {
+          state = 'gameover';
+          overlayTitle.textContent = 'Almost made it!';
+          overlaySub.textContent = `You cleared ${cleared} hurdles. Can you beat your best?`;
+          overlayPlay.textContent = 'Try Again';
+          overlay.classList.remove('hidden');
+          jumpBtn.textContent = 'Retry';
+          break;
         }
-        hurdles = hurdles.filter(h => h.x + h.w > -30);
-      } else {
-        arch.x += (arch.targetX - arch.x) * Math.min(1, dt * 4); bride.x = arch.x + 16;
-        groom.x += Math.min(speed * 0.7 * dt, (bride.x - 20) - groom.x);
-        if (Math.abs(groom.x - (bride.x - 20)) < 4 && groom.grounded) {
-          state = 'together'; updateHud(); winMsg.classList.add('show'); hint.style.display = 'none'; jumpBtn.textContent = 'Play Again';
+        if (!h.passed && h.x + h.w < groom.x - 8) {
+          h.passed = true; cleared++; if (cleared > best) best = cleared;
+          speed = Math.min(390, speed + 1.1); updateHud();
+          if (cleared >= GOAL) {
+            state = 'together';
+            hurdles = [];
+            // Land both characters on the same ground baseline before the reunion.
+            // The final hurdle may be cleared while the groom is still airborne.
+            groom.vy = 0; groom.grounded = true; groom.y = groundY;
+            bride.y = groundY;
+            hint.style.display = 'none';
+            winMsg.classList.add('show');
+            jumpBtn.textContent = 'Play Again';
+          }
         }
       }
+      hurdles = hurdles.filter(h => h.x + h.w > -30);
     } else if (state === 'together') {
-      time += dt; const dir = Math.cos(time * 0.55) >= 0 ? 1 : -1;
-      arch.x = Math.max(115, Math.min(width - 75, arch.x + dir * 12 * dt));
-      bride.x = arch.x + 16; groom.x = bride.x - 20;
+      time += dt;
+      const meetingX = Math.max(100, Math.min(width - 100, width * 0.58));
+      // Walk toward one another and settle side-by-side beneath the arch.
+      groom.x += (meetingX - 19 - groom.x) * Math.min(1, dt * 2.2);
+      bride.x += (meetingX + 19 - bride.x) * Math.min(1, dt * 2.2);
+      // A gentle, sparse heart shower rather than a screen-filling burst.
+      if (Math.random() < 0.035) {
+        hearts.push({
+          x: Math.random() * width,
+          y: -12,
+          vy: 35 + Math.random() * 65,
+          drift: (Math.random() - 0.5) * 28,
+          size: 7 + Math.random() * 8,
+          spin: Math.random() * Math.PI
+        });
+      }
+      for (const heart of hearts) {
+        heart.y += heart.vy * dt;
+        heart.x += Math.sin(time * 2 + heart.spin) * heart.drift * dt;
+      }
+      hearts = hearts.filter(heart => heart.y < height + 20);
     }
   }
 
   function render() {
     ctx.clearRect(0, 0, width, height); drawScenery();
     for (const h of hurdles) drawHurdle(h);
-    if (state === 'approach' || state === 'together') { drawArch(arch.x); drawBride(bride.x, bride.y, state === 'together' ? time * 5 : 0); }
-    const running = (state === 'playing' || state === 'approach' || state === 'together') && groom.grounded;
+    drawArch(state === 'together' ? width * 0.58 : width - 48);
+    const running = (state === 'playing' || state === 'together') && groom.grounded;
+    drawBride(bride.x, bride.y, (state === 'together' ? time * 12 : time * 5));
     drawGroom(groom.x, groom.y, running, state === 'gameover');
+    if (state === 'together') {
+      ctx.save();
+      ctx.font = '18px Georgia';
+      ctx.textAlign = 'center';
+      for (const heart of hearts) {
+        ctx.save();
+        ctx.translate(heart.x, heart.y);
+        ctx.rotate(Math.sin(time * 2 + heart.spin) * .25);
+        ctx.fillStyle = heart.size > 11 ? '#c65b68' : '#df8790';
+        ctx.fillText('♥', 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
   }
 
   function loop(now) {
