@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f0e2">
+<title>Anshul &amp; Pooja | Wedding Reception</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap');
+
+  :root {
+    --ivory: #faf6ec;
+    --parchment: #efe6d2;
+    --ink: #3e3124;
+    --muted: #6e5c45;
+    --gold: #b89549;
+    --gold-bright: #e5cb85;
+    --gold-deep: #7f6127;
+    --burgundy: #6f222c;
+    --burgundy-soft: #9e4750;
+    --blush: #c78b80;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: "Libre Baskerville", Georgia, serif;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% 14%, rgba(255, 253, 245, 0.96) 0%, rgba(248, 241, 226, 0.88) 48%, rgba(232, 220, 194, 0.96) 100%),
+      repeating-linear-gradient(0deg, rgba(160, 134, 82, 0.025) 0px, rgba(160, 134, 82, 0.025) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(90deg, rgba(160, 134, 82, 0.02) 0px, rgba(160, 134, 82, 0.02) 1px, transparent 1px, transparent 4px);
+    position: relative;
+  }
+
+  /* Subtle linen grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.32;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  /* Warm candlelight ambient glow */
+  .candle-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(235, 204, 130, 0.22), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(235, 204, 130, 0.2), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(212, 165, 118, 0.18), transparent 44%);
+    animation: candlePulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes candlePulse {
+    0% { opacity: 0.72; }
+    100% { opacity: 1; }
+  }
+
+  /* Outer Architectural Viewport Frame */
+  .viewport-frame {
+    position: fixed;
+    inset: 12px;
+    pointer-events: none;
+    z-index: 10;
+    border: 1px solid rgba(184, 149, 73, 0.5);
+    box-shadow: inset 0 0 0 5px rgba(250, 246, 236, 0.42), inset 0 0 0 6px rgba(184, 149, 73, 0.28);
+  }
+
+  .vp-diamond {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(184, 149, 73, 0.4);
+  }
+  .vp-diamond.tl { top: -5px; left: -5px; }
+  .vp-diamond.tr { top: -5px; right: -5px; }
+  .vp-diamond.bl { bottom: -5px; left: -5px; }
+  .vp-diamond.br { bottom: -5px; right: -5px; }
+
+  /* Floating Gold Dust Bokeh & Falling Petals */
+  .atmosphere {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .bokeh {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 247, 214, 0.85) 0%, rgba(216, 184, 106, 0.24) 55%, transparent 100%);
+    opacity: 0;
+    animation: driftBokeh linear infinite;
+  }
+
+  @keyframes driftBokeh {
+    0% { transform: translateY(15vh) translateX(0) scale(0.7); opacity: 0; }
+    18% { opacity: 0.5; }
+    82% { opacity: 0.42; }
+    100% { transform: translateY(-20vh) translateX(28px) scale(1.12); opacity: 0; }
+  }
+
+  .petal {
+    position: absolute;
+    top: -10vh;
+    width: 10px;
+    height: 15px;
+    border-radius: 80% 0 80% 0;
+    background: linear-gradient(135deg, #f2e2b6, #b89549 75%, #846528);
+    opacity: 0;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 1px 2px rgba(132, 101, 40, 0.26));
+  }
+  .petal:nth-child(3n) {
+    background: linear-gradient(135deg, #f5e0d7, #c78b80);
+    width: 8px;
+    height: 13px;
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.68; }
+    50% { transform: translate3d(38px, 52vh, 0) rotate(220deg); }
+    88% { opacity: 0.58; }
+    100% { transform: translate3d(-24px, 112vh, 0) rotate(500deg); opacity: 0; }
+  }
+
+  /* Main Container */
+  main {
+    position: relative;
+    z-index: 5;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 46px 22px 64px;
+  }
+
+  /* Ornate Invitation Card Shell */
+  .card-shell {
+    position: relative;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 11px;
+    background: linear-gradient(135deg, rgba(229, 203, 133, 0.5), rgba(184, 149, 73, 0.22) 35%, rgba(255, 245, 212, 0.65) 55%, rgba(162, 128, 57, 0.38));
+    box-shadow: 0 26px 70px rgba(84, 62, 28, 0.13), 0 4px 16px rgba(184, 149, 73, 0.12);
+    border-radius: 3px;
+    overflow: hidden;
+    animation: cardRise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cardRise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Animated metallic gold sheen */
+  .card-shell::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(255, 248, 220, 0.68) 48%,
+      rgba(255, 255, 255, 0.88) 50%,
+      rgba(255, 248, 220, 0.68) 52%,
+      transparent 65%
+    );
+    transform: translateX(-100%);
+    animation: sheenSweep 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes sheenSweep {
+    0%, 58% { transform: translateX(-75%); }
+    100% { transform: translateX(75%); }
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    padding: clamp(46px, 7vw, 72px) clamp(24px, 7vw, 66px);
+    text-align: center;
+    background: linear-gradient(160deg, rgba(255, 253, 248, 0.96) 0%, rgba(249, 243, 230, 0.94) 100%);
+    border: 1px solid rgba(184, 149, 73, 0.72);
+    box-shadow: inset 0 0 0 5px rgba(250, 246, 236, 0.85), inset 0 0 0 6px rgba(184, 149, 73, 0.34);
+  }
+
+  /* Ornate Corner Medallions */
+  .corner {
+    position: absolute;
+    width: clamp(54px, 10vw, 84px);
+    height: clamp(54px, 10vw, 84px);
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.8));
+  }
+  .corner.tl { top: 6px; left: 6px; }
+  .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+  .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+  .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+  /* Top, Bottom, Left, Right Diamond Crests */
+  .crest {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .crest.top {
+    left: 50%;
+    top: -11px;
+    width: 146px;
+    height: 26px;
+    transform: translateX(-50%);
+  }
+  .crest.bottom {
+    left: 50%;
+    bottom: -11px;
+    width: 146px;
+    height: 26px;
+    transform: translateX(-50%) scaleY(-1);
+  }
+  .crest-side {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 0 3px var(--ivory), 0 0 0 4px rgba(184, 149, 73, 0.48);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .crest-side.left { left: -7px; }
+  .crest-side.right { right: -7px; }
+
+  /* Card Typography */
+  .top-mark {
+    font-size: 11px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin: 0 0 12px;
+  }
+
+  .names-wrap {
+    margin: 6px 0 8px;
+  }
+
+  .couple-name {
+    font-family: "Bodoni Moda", Didot, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(46px, 9vw, 74px);
+    line-height: 1.04;
+    letter-spacing: 0.02em;
+    margin: 0;
+    background: linear-gradient(125deg, #6e5120 0%, #b89549 32%, #e6cb82 50%, #9b7732 72%, #6e5120 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldTextShimmer 6.5s linear infinite;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+  }
+
+  @keyframes goldTextShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 220% center; }
+  }
+
+  .amp {
+    font-family: "Pinyon Script", "Bodoni Moda", cursive;
+    font-size: clamp(32px, 5.2vw, 42px);
+    line-height: 0.9;
+    color: var(--gold);
+    margin: 2px 0;
+  }
+
+  .divider-ornate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px auto;
+    max-width: 240px;
+  }
+  .divider-ornate .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider-ornate .line.right {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .divider-ornate .dia {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 3px rgba(184, 149, 73, 0.18);
+  }
+
+  .subtitle {
+    font-size: 13.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #6b532d;
+    margin: 0;
+  }
+
+  .invite-copy {
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(24px, 4.4vw, 31px);
+    color: var(--muted);
+    margin: 10px auto 0;
+    line-height: 1.2;
+  }
+
+  /* Date Block */
+  .date-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(14px, 4vw, 26px);
+    margin: 24px auto 12px;
+    padding: 15px 10px;
+    border-top: 1px solid rgba(184, 149, 73, 0.36);
+    border-bottom: 1px solid rgba(184, 149, 73, 0.36);
+    max-width: 440px;
+  }
+
+  .date-side {
+    min-width: 84px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 11px;
+    color: #6b5535;
+    line-height: 1.65;
+  }
+
+  .date-side strong {
+    display: block;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: #4f3d26;
+  }
+
+  .date-sep {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .date-sep .stem {
+    width: 1px;
+    height: 18px;
+    background: rgba(184, 149, 73, 0.55);
+  }
+  .date-sep .dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .date-day {
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(46px, 8.5vw, 62px);
+    line-height: 0.9;
+    font-weight: 500;
+    color: var(--gold-deep);
+  }
+
+  .time {
+    font-size: 14.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8f6e33;
+    margin: 12px 0 0;
+  }
+
+  .venue-label {
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin: 0 0 6px;
+  }
+
+  .venue {
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(22px, 4.6vw, 28px);
+    font-weight: 500;
+    color: #443422;
+    margin: 0 0 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .address {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Action Buttons */
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: "Libre Baskerville", serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border-radius: 999px;
+    transition: all 0.28s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #c3a154 0%, #9b7732 100%);
+    color: #fffdf8;
+    border: 1px solid #96722d;
+    box-shadow: 0 6px 18px rgba(155, 119, 50, 0.24);
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(155, 119, 50, 0.34);
+    outline: none;
+  }
+
+  .btn-secondary {
+    background: rgba(255, 252, 244, 0.88);
+    color: var(--gold-deep);
+    border: 1px solid rgba(184, 149, 73, 0.78);
+  }
+  .btn-secondary:hover,
+  .btn-secondary:focus-visible {
+    background: #f5ebd4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(155, 119, 50, 0.16);
+    outline: none;
+  }
+
+  /* Live Countdown Pills */
+  .countdown {
+    max-width: 660px;
+    margin: 26px auto 0;
+    text-align: center;
+  }
+
+  .countdown .label {
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 12px;
+  }
+
+  .clock {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 2.8vw, 18px);
+    flex-wrap: nowrap;
+  }
+
+  .unit {
+    min-width: clamp(66px, 16vw, 94px);
+    padding: 11px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(184, 149, 73, 0.52);
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(243, 234, 214, 0.78));
+    box-shadow: 0 6px 20px rgba(98, 74, 34, 0.08), inset 0 1px 0 #fff;
+  }
+
+  .unit strong {
+    display: block;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(22px, 4.8vw, 30px);
+    font-weight: 500;
+    color: var(--gold-deep);
+    line-height: 1.05;
+  }
+
+  .unit span {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============================
+     Bottom Interactive Mini-Game
+     ============================ */
+  .game-section {
+    max-width: 660px;
+    margin: 34px auto 0;
+    padding: 18px 18px 16px;
+    background: linear-gradient(160deg, rgba(255, 253, 248, 0.95) 0%, rgba(246, 238, 222, 0.92) 100%);
+    border: 1px solid rgba(184, 149, 73, 0.65);
+    box-shadow:
+      0 18px 46px rgba(84, 62, 28, 0.1),
+      inset 0 0 0 4px rgba(250, 246, 236, 0.8),
+      inset 0 0 0 5px rgba(184, 149, 73, 0.25);
+    border-radius: 6px;
+    position: relative;
+  }
+
+  .game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .game-title {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #5e4724;
+    margin: 0;
+  }
+
+  .game-hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-bar {
+    width: 96px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(184, 149, 73, 0.2);
+    border: 1px solid rgba(184, 149, 73, 0.45);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d8bc74, #b89549, #6f222c);
+    transition: width 0.12s linear;
+  }
+
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    height: 185px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(184, 149, 73, 0.55);
+    background: linear-gradient(180deg, #fcf8ee 0%, #f7efe0 68%, #efe2c8 100%);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Subtle overlay inside canvas */
+  .game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    background: rgba(250, 246, 236, 0.78);
+    backdrop-filter: blur(2px);
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+    pointer-events: auto;
+  }
+
+  .game-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .game-overlay p {
+    margin: 0 0 10px;
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-size: clamp(18px, 3.8vw, 22px);
+    color: #543e1f;
+  }
+
+  .game-overlay .sub {
+    font-family: "Libre Baskerville", serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .game-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .game-hint {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .win-caption {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--burgundy);
+    margin: 0;
+    display: none;
+  }
+  .win-caption.show {
+    display: block;
+  }
+
+  .btn-game {
+    padding: 8px 16px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  /* Toast Notification (no alert()) */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: rgba(62, 49, 36, 0.94);
+    color: #fbf6ea;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid rgba(229, 203, 133, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (max-width: 600px) {
+    .viewport-frame { inset: 8px; }
+    main { padding: 36px 16px 48px; }
+    .card-shell { padding: 8px; }
+    .card { padding: 44px 18px; }
+    .date-side { min-width: 68px; font-size: 10px; }
+    .canvas-frame { height: 168px; }
+    .game-section { padding: 14px 12px 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    .atmosphere { display: none; }
+    .couple-name { background: none; color: var(--gold-deep); }
+  }
+</style>
+</head>
+<body>
+
+<div class="candle-glow" aria-hidden="true"></div>
+
+<!-- Outer Architectural Frame with Diamond Corners -->
+<div class="viewport-frame" aria-hidden="true">
+  <span class="vp-diamond tl"></span>
+  <span class="vp-diamond tr"></span>
+  <span class="vp-diamond bl"></span>
+  <span class="vp-diamond br"></span>
+</div>
+
+<!-- Subtle Gold Dust Bokeh & Falling Petals -->
+<div class="atmosphere" id="atmosphere" aria-hidden="true"></div>
+
+<!-- Main Content -->
+<main>
+  <!-- Ornate Invitation Card -->
+  <div class="card-shell">
+    <section class="card" aria-label="Wedding Reception Details">
+      <!-- Top & Bottom Diamond Crests -->
+      <svg class="crest top" viewBox="0 0 150 28" aria-hidden="true">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e5cb85"/>
+            <stop offset="50%" stop-color="#b89549"/>
+            <stop offset="100%" stop-color="#7f6127"/>
+          </linearGradient>
+        </defs>
+        <path d="M5 14 Q36 14 54 6 Q68 0 75 10 Q82 0 96 6 Q114 14 145 14" fill="none" stroke="url(#goldGrad)" stroke-width="1.3"/>
+        <path d="M22 14 Q45 20 75 24 Q105 20 128 14" fill="#faf6ec" stroke="url(#goldGrad)" stroke-width="1"/>
+        <polygon points="75,5 82,14 75,23 68,14" fill="url(#goldGrad)"/>
+        <circle cx="54" cy="14" r="2.2" fill="url(#goldGrad)"/>
+        <circle cx="96" cy="14" r="2.2" fill="url(#goldGrad)"/>
+      </svg>
+      <svg class="crest bottom" viewBox="0 0 150 28" aria-hidden="true">
+        <path d="M5 14 Q36 14 54 6 Q68 0 75 10 Q82 0 96 6 Q114 14 145 14" fill="none" stroke="url(#goldGrad)" stroke-width="1.3"/>
+        <path d="M22 14 Q45 20 75 24 Q105 20 128 14" fill="#faf6ec" stroke="url(#goldGrad)" stroke-width="1"/>
+        <polygon points="75,5 82,14 75,23 68,14" fill="url(#goldGrad)"/>
+        <circle cx="54" cy="14" r="2.2" fill="url(#goldGrad)"/>
+        <circle cx="96" cy="14" r="2.2" fill="url(#goldGrad)"/>
+      </svg>
+
+      <!-- Left & Right Midpoint Diamond Crests -->
+      <span class="crest-side left" aria-hidden="true"></span>
+      <span class="crest-side right" aria-hidden="true"></span>
+
+      <!-- Intricate SVG Filigree Corner Medallions -->
+      <svg class="corner tl" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
+          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
+          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
+          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
+          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
+          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
+          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
+        </g>
+      </svg>
+      <svg class="corner tr" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
+          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
+          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
+          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
+          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
+          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
+          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
+        </g>
+      </svg>
+      <svg class="corner bl" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
+          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
+          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
+          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
+          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
+          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
+          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
+        </g>
+      </svg>
+      <svg class="corner br" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
+          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
+          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
+          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
+          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
+          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
+          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
+        </g>
+      </svg>
+
+      <!-- Event Details -->
+      <p class="top-mark">With joy</p>
+      <div class="names-wrap">
+        <h1 class="couple-name">Anshul</h1>
+        <div class="amp">&amp;</div>
+        <h2 class="couple-name">Pooja</h2>
+      </div>
+
+      <div class="divider-ornate" aria-hidden="true">
+        <span class="line"></span>
+        <span class="dia"></span>
+        <span class="line right"></span>
+      </div>
+
+      <p class="subtitle">Wedding Reception</p>
+      <p class="invite-copy">Request the pleasure of your company</p>
+
+      <div class="date-block">
+        <div class="date-side">
+          <strong>Sunday</strong>
+          <span>January</span>
+        </div>
+        <div class="date-sep" aria-hidden="true">
+          <span class="stem"></span>
+          <span class="dot"></span>
+          <span class="stem"></span>
+        </div>
+        <div class="date-day">24</div>
+        <div class="date-sep" aria-hidden="true">
+          <span class="stem"></span>
+          <span class="dot"></span>
+          <span class="stem"></span>
+        </div>
+        <div class="date-side">
+          <strong>2027</strong>
+          <span>Raipur</span>
+        </div>
+      </div>
+
+      <p class="time">8:00 PM onwards</p>
+
+      <div class="divider-ornate" aria-hidden="true">
+        <span class="line"></span>
+        <span class="dia"></span>
+        <span class="line right"></span>
+      </div>
+
+      <p class="venue-label">Celebration at</p>
+      <p class="venue">Hotel Babylon International</p>
+      <p class="address">VIP Road, Opp. Shri Ram Mandir<br>Raipur, Chhattisgarh, India</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Babylon+International+VIP+Road+Opp+Shri+Ram+Mandir+Raipur" target="_blank" rel="noopener">
+          View Venue
+        </a>
+        <button class="btn btn-secondary" id="addCalBtn" type="button">
+          Add to Calendar
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Live Countdown Pills -->
+  <section class="countdown" aria-live="polite">
+    <div class="label">Counting down to the celebration</div>
+    <div class="clock">
+      <div class="unit"><strong id="days">--</strong><span>Days</span></div>
+      <div class="unit"><strong id="hours">--</strong><span>Hours</span></div>
+      <div class="unit"><strong id="minutes">--</strong><span>Minutes</span></div>
+      <div class="unit"><strong id="seconds">--</strong><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <!-- Interactive Groom-to-Bride Mini-Game -->
+  <section class="game-section" aria-label="Run to Pooja Mini-Game">
+    <div class="game-header">
+      <h3 class="game-title">Run to Pooja</h3>
+      <div class="game-hud">
+        <div class="progress-wrap">
+          <span>Distance to Pooja</span>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <span id="scoreText">Hurdles: 0/8</span>
+      </div>
+    </div>
+
+    <div class="canvas-frame" id="canvasFrame" role="button" tabindex="0" aria-label="Game area. Tap or press Space to jump.">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Idle / Game Over Overlay -->
+      <div class="game-overlay" id="gameOverlay">
+        <p id="overlayTitle">Help Anshul reach Pooja!</p>
+        <div class="sub" id="overlaySub">Jump the wedding hurdles to arrive at the floral arch</div>
+        <button class="btn btn-primary btn-game" id="overlayBtn" type="button">Play</button>
+      </div>
+    </div>
+
+    <div class="game-footer">
+      <p class="game-hint" id="gameHint">Tap canvas or press Space / Up Arrow to jump</p>
+      <p class="win-caption" id="winCaption">She said yes! See you on Jan 24 ✨</p>
+      <button class="btn btn-secondary btn-game" id="actionBtn" type="button">Play / Jump</button>
+    </div>
+  </section>
+</main>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Toast Notification Helper (never uses alert()) */
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  /* 2. Add to Calendar (.ics download for Jan 24, 2027, 8:00 PM IST) */
+  const addCalBtn = document.getElementById('addCalBtn');
+  if (addCalBtn) {
+    addCalBtn.addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Anshul and Pooja//Wedding Reception//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:anshul-pooja-reception-20270124@invite',
+        'DTSTAMP:20261221T150000Z',
+        'DTSTART:20270124T143000Z',
+        'DTEND:20270124T183000Z',
+        'SUMMARY:Anshul & Pooja - Wedding Reception',
+        'LOCATION:Hotel Babylon International, VIP Road, Opp. Shri Ram Mandir, Raipur, Chhattisgarh, India',
+        'DESCRIPTION:With joy, request the pleasure of your company at the Wedding Reception of Anshul & Pooja. 8:00 PM onwards IST.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      try {
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Anshul-and-Pooja-Reception.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded');
+      } catch (err) {
+        showToast('Unable to download calendar file');
+      }
+    });
+  }
+
+  /* 3. Atmospheric Gold Dust Bokeh & Falling Petals */
+  const atmo = document.getElementById('atmosphere');
+  if (atmo && !prefersReduced) {
+    for (let i = 0; i < 11; i++) {
+      const b = document.createElement('span');
+      b.className = 'bokeh';
+      const size = 18 + Math.random() * 42;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.top = (15 + Math.random() * 75) + '%';
+      b.style.animationDuration = (14 + Math.random() * 14) + 's';
+      b.style.animationDelay = (-Math.random() * 20) + 's';
+      atmo.appendChild(b);
+    }
+
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('i');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (17 + Math.random() * 18) + 's';
+      p.style.animationDelay = (-Math.random() * 30) + 's';
+      p.style.transform = 'scale(' + (0.65 + Math.random() * 0.65) + ')';
+      atmo.appendChild(p);
+    }
+  }
+
+  /* 4. Live Countdown Clock */
+  const targetTime = new Date('2027-01-24T20:00:00+05:30').getTime();
+  function tickCountdown() {
+    const diff = Math.max(0, targetTime - Date.now());
+    const vals = {
+      days: Math.floor(diff / 86400000),
+      hours: Math.floor(diff / 3600000) % 24,
+      minutes: Math.floor(diff / 60000) % 60,
+      seconds: Math.floor(diff / 1000) % 60
+    };
+    Object.keys(vals).forEach(k => {
+      const el = document.getElementById(k);
+      if (el) el.textContent = String(vals[k]).padStart(2, '0');
+    });
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  /* =========================================================
+     5. "Run to Pooja" Mini-Game (Chrome Dino Style)
+     ========================================================= */
+  const canvasFrame = document.getElementById('canvasFrame');
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const gameOverlay = document.getElementById('gameOverlay');
+  const overlayTitle = document.getElementById('overlayTitle');
+  const overlaySub = document.getElementById('overlaySub');
+  const overlayBtn = document.getElementById('overlayBtn');
+  const actionBtn = document.getElementById('actionBtn');
+  const progressFill = document.getElementById('progressFill');
+  const scoreText = document.getElementById('scoreText');
+  const gameHint = document.getElementById('gameHint');
+  const winCaption = document.getElementById('winCaption');
+
+  const GOAL_HURDLES = 8;
+  const GRAVITY = 1520;
+  const JUMP_VEL = -545;
+
+  let width = 620;
+  let height = 185;
+  let groundY = 148;
+
+  // Game state: 'idle' | 'playing' | 'gameover' | 'approach' | 'celebrate' | 'walkback'
+  let state = 'idle';
+  let scrollX = 0;
+  let speed = 255;
+  let runTime = 0;
+  let clearedCount = 0;
+  let spawnedCount = 0;
+  let nextSpawnTimer = 0.8;
+  let stumbleTimer = 0;
+  let celebrateTimer = 0;
+
+  // Groom physics
+  const groom = {
+    x: 84,
+    y: 0,
+    vy: 0,
+    w: 26,
+    h: 52,
+    grounded: true
+  };
+
+  // Bride & Floral Arch (enter on right when approaching finish)
+  const arch = {
+    x: 760,
+    targetX: 460
+  };
+  const bride = {
+    x: 760,
+    facingRight: false
+  };
+
+  let hurdles = [];
+  let particles = [];
+  let bgDecor = [];
+
+  function initBgDecor() {
+    bgDecor = [];
+    for (let i = 0; i < 8; i++) {
+      bgDecor.push({
+        x: i * 110 + Math.random() * 40,
+        size: 16 + Math.random() * 22,
+        type: i % 2 === 0 ? 'bush' : 'spark'
+      });
+    }
+  }
+  initBgDecor();
+
+  function resizeCanvas() {
+    const rect = canvasFrame.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(280, rect.width);
+    height = Math.max(150, rect.height);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    groundY = height - 34;
+    if (groom.grounded) groom.y = groundY;
+    arch.targetX = Math.max(width * 0.72, groom.x + 170);
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function resetGame() {
+    state = 'playing';
+    scrollX = 0;
+    speed = width < 480 ? 225 : 265;
+    runTime = 0;
+    clearedCount = 0;
+    spawnedCount = 0;
+    nextSpawnTimer = 0.75;
+    stumbleTimer = 0;
+    celebrateTimer = 0;
+
+    groom.x = Math.min(92, width * 0.16);
+    groom.y = groundY;
+    groom.vy = 0;
+    groom.grounded = true;
+
+    hurdles = [];
+    particles = [];
+
+    arch.targetX = Math.max(width * 0.74, groom.x + 185);
+    arch.x = width + 110;
+    bride.x = arch.x;
+    bride.facingRight = false;
+
+    updateHud();
+    gameOverlay.classList.add('hidden');
+    winCaption.classList.remove('show');
+    gameHint.style.display = 'block';
+    actionBtn.textContent = 'Jump';
+  }
+
+  function updateHud() {
+    const pct = Math.min(100, Math.round((clearedCount / GOAL_HURDLES) * 100));
+    progressFill.style.width = (state === 'celebrate' || state === 'walkback' ? 100 : pct) + '%';
+    scoreText.textContent = 'Hurdles: ' + Math.min(clearedCount, GOAL_HURDLES) + '/' + GOAL_HURDLES;
+  }
+
+  function spawnHurdle() {
+    const types = ['gifts', 'urn', 'rope', 'lantern'];
+    const type = types[spawnedCount % types.length];
+    let w = 24, h = 30;
+    if (type === 'gifts') { w = 28; h = 32; }
+    else if (type === 'urn') { w = 24; h = 30; }
+    else if (type === 'rope') { w = 32; h = 26; }
+    else if (type === 'lantern') { w = 20; h = 32; }
+
+    hurdles.push({
+      x: width + 30,
+      w,
+      h,
+      type,
+      passed: false
+    });
+    spawnedCount++;
+  }
+
+  function spawnCelebrationBurst(cx, cy) {
+    for (let i = 0; i < 24; i++) {
+      const isHeart = i % 3 === 0;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * 34,
+        y: cy - 10 + (Math.random() - 0.5) * 20,
+        vx: (Math.random() - 0.5) * 110,
+        vy: -70 - Math.random() * 115,
+        size: isHeart ? 7 + Math.random() * 4 : 3 + Math.random() * 3.5,
+        life: 1.6 + Math.random() * 1.1,
+        maxLife: 2.7,
+        kind: isHeart ? 'heart' : 'confetti',
+        color: ['#b89549', '#e5cb85', '#9e4750', '#c78b80'][i % 4]
+      });
+    }
+  }
+
+  function triggerJumpOrStart() {
+    if (state === 'idle' || state === 'gameover' || state === 'walkback') {
+      resetGame();
+      return;
+    }
+    if (state === 'playing' || state === 'approach') {
+      if (groom.grounded) {
+        groom.vy = JUMP_VEL;
+        groom.grounded = false;
+      }
+    }
+  }
+
+  // Controls
+  canvasFrame.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    triggerJumpOrStart();
+  });
+  overlayBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    resetGame();
+  });
+  actionBtn.addEventListener('click', () => {
+    triggerJumpOrStart();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+      // Prevent page scroll while interacting with game
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag !== 'A' && (state === 'playing' || state === 'approach' || state === 'gameover' || document.activeElement === canvasFrame)) {
+        e.preventDefault();
+        triggerJumpOrStart();
+      }
+    }
+  });
+
+  /* Drawing Helpers */
+  function drawSkyAndGround() {
+    // Subtle sun / moon glow
+    const grad = ctx.createRadialGradient(width * 0.82, 42, 4, width * 0.82, 42, 72);
+    grad.addColorStop(0, 'rgba(229, 203, 133, 0.45)');
+    grad.addColorStop(1, 'rgba(229, 203, 133, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Distant garden mounds
+    bgDecor.forEach(d => {
+      if (d.type === 'bush') {
+        ctx.fillStyle = 'rgba(184, 149, 73, 0.14)';
+        ctx.beginPath();
+        ctx.arc(d.x, groundY, d.size, Math.PI, 0);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(200, 165, 88, 0.35)';
+        ctx.beginPath();
+        ctx.arc(d.x, groundY - d.size * 1.4, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+
+    // Golden garden path
+    ctx.fillStyle = 'rgba(216, 190, 130, 0.32)';
+    ctx.fillRect(0, groundY, width, height - groundY);
+
+    ctx.strokeStyle = '#b89549';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, groundY);
+    ctx.lineTo(width, groundY);
+    ctx.stroke();
+
+    // Dashed path accents scrolling
+    ctx.strokeStyle = 'rgba(155, 119, 50, 0.32)';
+    ctx.lineWidth = 1;
+    const step = 36;
+    const offset = scrollX % step;
+    for (let x = -offset; x < width; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, groundY + 11);
+      ctx.lineTo(x + 14, groundY + 11);
+      ctx.stroke();
+    }
+  }
+
+  function drawHurdle(h) {
+    const x = h.x;
+    const y = groundY;
+    ctx.save();
+
+    if (h.type === 'gifts') {
+      // Stacked wedding gift boxes
+      ctx.fillStyle = '#fbf5e6';
+      ctx.strokeStyle = '#b89549';
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(x, y - 18, h.w, 18);
+      ctx.strokeRect(x, y - 18, h.w, 18);
+      ctx.fillStyle = '#8b2b37';
+      ctx.fillRect(x + h.w / 2 - 2, y - 18, 4, 18);
+
+      ctx.fillStyle = '#f2e3c2';
+      ctx.fillRect(x + 4, y - h.h, h.w - 8, 14);
+      ctx.strokeRect(x + 4, y - h.h, h.w - 8, 14);
+      ctx.fillStyle = '#b89549';
+      ctx.fillRect(x + h.w / 2 - 1.5, y - h.h, 3, 14);
+    } else if (h.type === 'urn') {
+      // Gold floral urn
+      ctx.fillStyle = '#c4a253';
+      ctx.beginPath();
+      ctx.moveTo(x + 5, y);
+      ctx.lineTo(x + h.w - 5, y);
+      ctx.lineTo(x + h.w - 2, y - 18);
+      ctx.lineTo(x + 2, y - 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#9e4750';
+      ctx.beginPath();
+      ctx.arc(x + h.w / 2, y - 22, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e5cb85';
+      ctx.beginPath();
+      ctx.arc(x + h.w / 2 - 5, y - 19, 4, 0, Math.PI * 2);
+      ctx.arc(x + h.w / 2 + 5, y - 19, 4, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (h.type === 'rope') {
+      // Velvet rope stanchion
+      ctx.fillStyle = '#b89549';
+      ctx.fillRect(x + 2, y - h.h, 3.5, h.h);
+      ctx.fillRect(x + h.w - 5.5, y - h.h, 3.5, h.h);
+      ctx.beginPath();
+      ctx.arc(x + 3.8, y - h.h, 3, 0, Math.PI * 2);
+      ctx.arc(x + h.w - 3.8, y - h.h, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#6f222c';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x + 4, y - h.h + 6);
+      ctx.quadraticCurveTo(x + h.w / 2, y - 6, x + h.w - 4, y - h.h + 6);
+      ctx.stroke();
+    } else {
+      // Decorative lantern
+      ctx.fillStyle = '#7f6127';
+      ctx.fillRect(x + 3, y - 5, h.w - 6, 5);
+      ctx.fillStyle = 'rgba(229, 203, 133, 0.72)';
+      ctx.strokeStyle = '#7f6127';
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(x + 4, y - 24, h.w - 8, 19);
+      ctx.strokeRect(x + 4, y - 24, h.w - 8, 19);
+      ctx.fillStyle = '#6f222c';
+      ctx.beginPath();
+      ctx.moveTo(x + 2, y - 24);
+      ctx.lineTo(x + h.w / 2, y - h.h);
+      ctx.lineTo(x + h.w - 2, y - 24);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawArch(cx) {
+    ctx.save();
+    const h = 88;
+    const w = 72;
+    // Shadow
+    ctx.fillStyle = 'rgba(108, 87, 49, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(cx, groundY + 1, 42, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gold pillars
+    ctx.strokeStyle = '#b89549';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2, groundY);
+    ctx.lineTo(cx - w / 2, groundY - h + 30);
+    ctx.arc(cx, groundY - h + 30, w / 2, Math.PI, 0, false);
+    ctx.lineTo(cx + w / 2, groundY);
+    ctx.stroke();
+
+    // Floral garlands along arch top
+    const flowers = [
+      [-34, -58, '#c78b80'], [-24, -76, '#e5cb85'], [-10, -86, '#9e4750'],
+      [0, -88, '#e5cb85'], [12, -85, '#c78b80'], [25, -75, '#9e4750'], [34, -58, '#e5cb85']
+    ];
+    flowers.forEach(([ox, oy, col]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(cx + ox, groundY + oy, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawGroom(x, footY, isRunning, facingRight, holdingHand, stumble) {
+    ctx.save();
+    ctx.translate(x, footY);
+    if (!facingRight) ctx.scale(-1, 1);
+    if (stumble) ctx.rotate(-0.35);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(108, 87, 49, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(0, 1, 12, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const swing = isRunning ? Math.sin(runTime * 15) * 6.5 : 0;
+
+    // Legs
+    ctx.strokeStyle = '#efe5cf';
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-3, -15);
+    ctx.lineTo(-4 - swing, -2);
+    ctx.moveTo(3, -15);
+    ctx.lineTo(4 + swing, -2);
+    ctx.stroke();
+
+    // Juttis (shoes)
+    ctx.fillStyle = '#9b7732';
+    ctx.fillRect(-7 - swing, -3, 6, 3);
+    ctx.fillRect(2 + swing, -3, 6, 3);
+
+    // Sherwani body
+    ctx.fillStyle = '#fbf7ee';
+    ctx.strokeStyle = '#b89549';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-7, -38);
+    ctx.lineTo(7, -38);
+    ctx.lineTo(9.5, -13);
+    ctx.lineTo(-9.5, -13);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Burgundy stole
+    ctx.strokeStyle = '#6f222c';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-5, -37);
+    ctx.quadraticCurveTo(2, -29, 7, -35);
+    ctx.lineTo(9, -18);
+    ctx.stroke();
+
+    // Arm (extended slightly if holding hand)
+    if (holdingHand) {
+      ctx.strokeStyle = '#fbf7ee';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(6, -34);
+      ctx.lineTo(17, -26);
+      ctx.stroke();
+    }
+
+    // Head
+    ctx.fillStyle = '#d9a684';
+    ctx.beginPath();
+    ctx.arc(0, -45, 6.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Turban (Safa) + Kalgi
+    ctx.fillStyle = '#efe2bf';
+    ctx.strokeStyle = '#b89549';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, -48, 6.8, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#6f222c';
+    ctx.beginPath();
+    ctx.arc(2.5, -51, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawBride(x, footY, isWalking, facingRight, holdingHand) {
+    ctx.save();
+    ctx.translate(x, footY);
+    if (!facingRight) ctx.scale(-1, 1);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(108, 87, 49, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(0, 1, 14, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const sway = isWalking ? Math.sin(runTime * 11) * 1.8 : 0;
+
+    // Burgundy lehenga skirt
+    ctx.fillStyle = '#6f222c';
+    ctx.strokeStyle = '#e5cb85';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-6, -30);
+    ctx.lineTo(6, -30);
+    ctx.lineTo(14 + sway, -1);
+    ctx.lineTo(-14 + sway, -1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Gold border trim
+    ctx.fillStyle = '#d4b366';
+    ctx.beginPath();
+    ctx.moveTo(-13 + sway, -5);
+    ctx.lineTo(13 + sway, -5);
+    ctx.lineTo(14 + sway, -1);
+    ctx.lineTo(-14 + sway, -1);
+    ctx.closePath();
+    ctx.fill();
+
+    // Blouse
+    ctx.fillStyle = '#8b2b37';
+    ctx.fillRect(-6, -38, 12, 9);
+
+    // Dupatta drape
+    ctx.fillStyle = 'rgba(158, 71, 80, 0.65)';
+    ctx.beginPath();
+    ctx.moveTo(-6, -47);
+    ctx.quadraticCurveTo(-14, -30, -10, -10);
+    ctx.lineTo(-5, -28);
+    ctx.closePath();
+    ctx.fill();
+
+    if (holdingHand) {
+      ctx.strokeStyle = '#d9a684';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(-6, -32);
+      ctx.lineTo(-16, -26);
+      ctx.stroke();
+    }
+
+    // Head + bun
+    ctx.fillStyle = '#d9a684';
+    ctx.beginPath();
+    ctx.arc(0, -44, 5.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2c1f16';
+    ctx.beginPath();
+    ctx.arc(-5, -45, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    // Maang tikka
+    ctx.fillStyle = '#e5cb85';
+    ctx.beginPath();
+    ctx.arc(2.5, -49, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawParticles(dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      p.vy += 120 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      if (p.kind === 'heart') {
+        const s = p.size * 0.55;
+        ctx.translate(p.x, p.y);
+        ctx.beginPath();
+        ctx.moveTo(0, s);
+        ctx.bezierCurveTo(-s * 2, -s, -s, -s * 2.2, 0, -s * 0.6);
+        ctx.bezierCurveTo(s, -s * 2.2, s * 2, -s, 0, s);
+        ctx.fill();
+      } else {
+        ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+      }
+      ctx.restore();
+    }
+  }
+
+  /* Main 60fps Game Loop */
+  let lastTime = performance.now();
+  function gameLoop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    runTime += dt;
+
+    // Update physics & state
+    if (state === 'playing' || state === 'approach') {
+      scrollX += speed * dt;
+      bgDecor.forEach(d => {
+        d.x -= speed * 0.35 * dt;
+        if (d.x < -30) d.x = width + 30;
+      });
+
+      // Groom jump physics
+      if (!groom.grounded) {
+        groom.vy += GRAVITY * dt;
+        groom.y += groom.vy * dt;
+        if (groom.y >= groundY) {
+          groom.y = groundY;
+          groom.vy = 0;
+          groom.grounded = true;
+        }
+      }
+
+      if (state === 'playing') {
+        nextSpawnTimer -= dt;
+        if (nextSpawnTimer <= 0 && spawnedCount < GOAL_HURDLES) {
+          spawnHurdle();
+          nextSpawnTimer = 1.25 + Math.random() * 0.65;
+        }
+
+        for (let i = hurdles.length - 1; i >= 0; i--) {
+          const h = hurdles[i];
+          h.x -= speed * dt;
+
+          // Forgiving hitbox collision check
+          const gLeft = groom.x - 8;
+          const gRight = groom.x + 8;
+          const gBottom = groom.y;
+          const hLeft = h.x + 4;
+          const hRight = h.x + h.w - 4;
+          const hTop = groundY - h.h + 5;
+
+          if (gRight > hLeft && gLeft < hRight && gBottom > hTop) {
+            state = 'gameover';
+            stumbleTimer = 1;
+            overlayTitle.textContent = 'Oops! Try again';
+            overlaySub.textContent = 'Pooja is waiting at the floral arch';
+            overlayBtn.textContent = 'Try Again';
+            gameOverlay.classList.remove('hidden');
+            actionBtn.textContent = 'Restart';
+            break;
+          }
+
+          if (!h.passed && h.x + h.w < groom.x - 10) {
+            h.passed = true;
+            clearedCount++;
+            updateHud();
+          }
+
+          if (h.x + h.w < -30) {
+            hurdles.splice(i, 1);
+          }
+        }
+
+        if (clearedCount >= GOAL_HURDLES && hurdles.length === 0) {
+          state = 'approach';
+        }
+      } else if (state === 'approach') {
+        arch.x -= speed * 0.72 * dt;
+        bride.x = arch.x;
+        if (arch.x <= arch.targetX) {
+          arch.x = arch.targetX;
+          bride.x = arch.x;
+          state = 'celebrate';
+          celebrateTimer = 0;
+          groom.y = groundY;
+          groom.grounded = true;
+          updateHud();
+          spawnCelebrationBurst(bride.x - 16, groundY - 52);
+          gameHint.style.display = 'none';
+          winCaption.classList.add('show');
+          actionBtn.textContent = 'Play Again';
+        }
+      }
+    } else if (state === 'celebrate') {
+      celebrateTimer += dt;
+      // Gently step groom up to bride
+      const meetX = bride.x - 28;
+      if (groom.x < meetX) {
+        groom.x = Math.min(meetX, groom.x + 110 * dt);
+      }
+      if (celebrateTimer > 1.25) {
+        state = 'walkback';
+        bride.facingRight = false;
+      }
+    } else if (state === 'walkback') {
+      // Walk back together hand-in-hand across the garden!
+      const walkSpeed = 48;
+      groom.x -= walkSpeed * dt;
+      bride.x = groom.x + 28;
+      if (Math.random() < 0.04) {
+        particles.push({
+          x: (groom.x + bride.x) / 2,
+          y: groundY - 54,
+          vx: (Math.random() - 0.5) * 18,
+          vy: -32 - Math.random() * 20,
+          size: 7,
+          life: 1.5,
+          maxLife: 1.5,
+          kind: 'heart',
+          color: '#c9a554'
+        });
+      }
+      if (bride.x < -30) {
+        // Loop their happy stroll from the right side again
+        groom.x = width + 20;
+        bride.x = groom.x + 28;
+      }
+    }
+
+    // Render frame
+    ctx.clearRect(0, 0, width, height);
+    drawSkyAndGround();
+
+    if (state === 'approach' || state === 'celebrate' || state === 'walkback') {
+      drawArch(arch.x);
+    }
+
+    hurdles.forEach(drawHurdle);
+
+    if (state === 'idle') {
+      drawGroom(groom.x, groundY, false, true, false, false);
+    } else if (state === 'playing' || state === 'approach') {
+      drawGroom(groom.x, groom.y, groom.grounded, true, false, false);
+      if (state === 'approach') {
+        drawBride(bride.x, groundY, false, false, false);
+      }
+    } else if (state === 'gameover') {
+      drawGroom(groom.x, groom.y, false, true, false, true);
+    } else if (state === 'celebrate') {
+      drawGroom(groom.x, groundY, groom.x < bride.x - 28, true, true, false);
+      drawBride(bride.x, groundY, false, false, true);
+    } else if (state === 'walkback') {
+      drawGroom(groom.x, groundY, true, false, true, false);
+      drawBride(bride.x, groundY, true, false, true);
+    }
+
+    drawParticles(dt);
+
+    requestAnimationFrame(gameLoop);
+  }
+
+  requestAnimationFrame(gameLoop);
+})();
+</script>
+</body>
+</html>
