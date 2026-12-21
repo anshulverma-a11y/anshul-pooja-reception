@@ -3,1733 +3,508 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f0e2">
+<meta name="theme-color" content="#f5efe0">
 <title>Anshul &amp; Pooja | Wedding Reception</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
   :root {
-    --ivory: #faf6ec;
-    --parchment: #efe6d2;
-    --ink: #3e3124;
-    --muted: #6e5c45;
-    --gold: #b89549;
-    --gold-bright: #e5cb85;
-    --gold-deep: #7f6127;
-    --burgundy: #6f222c;
-    --burgundy-soft: #9e4750;
-    --blush: #c78b80;
+    --bg: #efe6d4;
+    --card: #f6f0e2;
+    --ink: #473928;
+    --muted: #786346;
+    --gold: #a9863c;
+    --gold-deep: #876624;
+    --border: rgba(169, 134, 60, 0.45);
   }
 
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
+  * { box-sizing: border-box; }
 
   body {
     margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
     color: var(--ink);
-    font-family: "Libre Baskerville", Georgia, serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
     background:
-      radial-gradient(ellipse 75% 55% at 50% 14%, rgba(255, 253, 245, 0.96) 0%, rgba(248, 241, 226, 0.88) 48%, rgba(232, 220, 194, 0.96) 100%),
-      repeating-linear-gradient(0deg, rgba(160, 134, 82, 0.025) 0px, rgba(160, 134, 82, 0.025) 1px, transparent 1px, transparent 4px),
-      repeating-linear-gradient(90deg, rgba(160, 134, 82, 0.02) 0px, rgba(160, 134, 82, 0.02) 1px, transparent 1px, transparent 4px);
+      radial-gradient(circle at 20% 20%, rgba(255, 251, 240, 0.72), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(226, 206, 162, 0.5), transparent 50%),
+      var(--bg);
     position: relative;
   }
 
-  /* Subtle linen grain overlay */
-  body::before {
+  body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: 10px;
+    border: 1px solid rgba(169, 134, 60, 0.45);
     pointer-events: none;
-    z-index: 1;
-    opacity: 0.32;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    z-index: 3;
   }
 
-  /* Warm candlelight ambient glow */
-  .candle-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    background:
-      radial-gradient(circle at 12% 14%, rgba(235, 204, 130, 0.22), transparent 36%),
-      radial-gradient(circle at 88% 14%, rgba(235, 204, 130, 0.2), transparent 34%),
-      radial-gradient(circle at 50% 88%, rgba(212, 165, 118, 0.18), transparent 44%);
-    animation: candlePulse 8s ease-in-out infinite alternate;
-  }
-
-  @keyframes candlePulse {
-    0% { opacity: 0.72; }
-    100% { opacity: 1; }
-  }
-
-  /* Outer Architectural Viewport Frame */
-  .viewport-frame {
-    position: fixed;
-    inset: 12px;
-    pointer-events: none;
-    z-index: 10;
-    border: 1px solid rgba(184, 149, 73, 0.5);
-    box-shadow: inset 0 0 0 5px rgba(250, 246, 236, 0.42), inset 0 0 0 6px rgba(184, 149, 73, 0.28);
-  }
-
-  .vp-diamond {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-    transform: rotate(45deg);
-    box-shadow: 0 0 8px rgba(184, 149, 73, 0.4);
-  }
-  .vp-diamond.tl { top: -5px; left: -5px; }
-  .vp-diamond.tr { top: -5px; right: -5px; }
-  .vp-diamond.bl { bottom: -5px; left: -5px; }
-  .vp-diamond.br { bottom: -5px; right: -5px; }
-
-  /* Floating Gold Dust Bokeh & Falling Petals */
-  .atmosphere {
+  /* Dynamic falling petals layered ON TOP of everything */
+  .petals {
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: 2;
+    z-index: 30;
   }
-
-  .bokeh {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 247, 214, 0.85) 0%, rgba(216, 184, 106, 0.24) 55%, transparent 100%);
-    opacity: 0;
-    animation: driftBokeh linear infinite;
-  }
-
-  @keyframes driftBokeh {
-    0% { transform: translateY(15vh) translateX(0) scale(0.7); opacity: 0; }
-    18% { opacity: 0.5; }
-    82% { opacity: 0.42; }
-    100% { transform: translateY(-20vh) translateX(28px) scale(1.12); opacity: 0; }
-  }
-
   .petal {
     position: absolute;
-    top: -10vh;
-    width: 10px;
-    height: 15px;
-    border-radius: 80% 0 80% 0;
-    background: linear-gradient(135deg, #f2e2b6, #b89549 75%, #846528);
+    top: -12vh;
     opacity: 0;
-    animation: fall linear infinite;
-    filter: drop-shadow(0 1px 2px rgba(132, 101, 40, 0.26));
+    background: linear-gradient(135deg, #ebd59c, #b59247 75%, #846427);
+    animation: petalFall linear infinite;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 2px 3px rgba(71, 57, 40, 0.12));
   }
-  .petal:nth-child(3n) {
-    background: linear-gradient(135deg, #f5e0d7, #c78b80);
-    width: 8px;
-    height: 13px;
+  .petal.rose { background: linear-gradient(135deg, #f5d8d0, #c48478 75%, #965246); }
+  .petal.blush { background: linear-gradient(135deg, #f9e8df, #dfb0a2 75%, #b57b6d); }
+  .petal.champagne { background: linear-gradient(135deg, #f8efd4, #d4b872 75%, #9d7d39); }
+
+  .petal.shape-drop { border-radius: 80% 0 80% 0; }
+  .petal.shape-oval { border-radius: 50% 60% 45% 55% / 65% 55% 45% 35%; }
+  .petal.shape-heart {
+    border-radius: 75% 75% 20% 75%;
+    clip-path: polygon(50% 100%, 0% 35%, 22% 0%, 50% 22%, 78% 0%, 100% 35%);
   }
-  @keyframes fall {
-    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-    12% { opacity: 0.68; }
-    50% { transform: translate3d(38px, 52vh, 0) rotate(220deg); }
-    88% { opacity: 0.58; }
-    100% { transform: translate3d(-24px, 112vh, 0) rotate(500deg); opacity: 0; }
+  .petal.shape-slender { border-radius: 100% 0 100% 0; }
+
+  @keyframes petalFall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.72; }
+    45%  { transform: translate3d(var(--drift, 28px), 45vh, 0) rotate(190deg); }
+    85%  { opacity: 0.55; }
+    100% { transform: translate3d(calc(var(--drift, 28px) * -0.7), 114vh, 0) rotate(460deg); opacity: 0; }
   }
 
-  /* Main Container */
   main {
     position: relative;
     z-index: 5;
-    max-width: 780px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 46px 22px 64px;
+    padding: 36px 18px 80px;
   }
 
-  /* Ornate Invitation Card Shell */
-  .card-shell {
+  .invite-card {
     position: relative;
-    max-width: 660px;
+    width: min(94vw, 530px);
+    aspect-ratio: 5 / 7;
     margin: 0 auto;
-    padding: 11px;
-    background: linear-gradient(135deg, rgba(229, 203, 133, 0.5), rgba(184, 149, 73, 0.22) 35%, rgba(255, 245, 212, 0.65) 55%, rgba(162, 128, 57, 0.38));
-    box-shadow: 0 26px 70px rgba(84, 62, 28, 0.13), 0 4px 16px rgba(184, 149, 73, 0.12);
-    border-radius: 3px;
+    background: var(--card) url("./background.jpg") center / cover no-repeat;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(68, 55, 43, 0.16);
     overflow: hidden;
-    animation: cardRise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    display: grid;
+    place-items: center;
+    padding: clamp(82px, 16vw, 118px) clamp(32px, 7.5vw, 68px) clamp(72px, 14vw, 98px);
+    text-align: center;
   }
-
-  @keyframes cardRise {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Animated metallic gold sheen */
-  .card-shell::before {
+  .invite-card::before {
     content: "";
     position: absolute;
-    inset: -50%;
-    background: linear-gradient(
-      115deg,
-      transparent 35%,
-      rgba(255, 248, 220, 0.68) 48%,
-      rgba(255, 255, 255, 0.88) 50%,
-      rgba(255, 248, 220, 0.68) 52%,
-      transparent 65%
+    inset: 17% 13%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(246, 240, 226, 0.96) 58%,
+      rgba(246, 240, 226, 0.76) 76%,
+      rgba(246, 240, 226, 0) 100%
     );
-    transform: translateX(-100%);
-    animation: sheenSweep 8s ease-in-out infinite;
     pointer-events: none;
+    z-index: 1;
   }
+  .card-inner { position: relative; z-index: 2; width: 100%; }
 
-  @keyframes sheenSweep {
-    0%, 58% { transform: translateX(-75%); }
-    100% { transform: translateX(75%); }
-  }
+  .top-joy { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .couple { font-family: "Bodoni Moda", serif; font-size: clamp(40px, 7.5vw, 54px); line-height: 1.02; font-weight: 400; color: var(--gold-deep); margin: 0; }
+  .amp { font-style: italic; font-size: 19px; color: var(--gold); margin: 2px 0; }
+  .rule-diamond { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px auto 10px; max-width: 220px; }
+  .rule-diamond::before, .rule-diamond::after { content: ""; flex: 1; height: 1px; background: rgba(169, 134, 60, 0.38); }
+  .rule-diamond i { display: block; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+  .reception-label { font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  .pleasure { font-style: italic; font-size: 17.5px; color: #675237; margin: 0 0 18px; }
 
-  .card {
-    position: relative;
-    z-index: 2;
-    padding: clamp(46px, 7vw, 72px) clamp(24px, 7vw, 66px);
-    text-align: center;
-    background: linear-gradient(160deg, rgba(255, 253, 248, 0.96) 0%, rgba(249, 243, 230, 0.94) 100%);
-    border: 1px solid rgba(184, 149, 73, 0.72);
-    box-shadow: inset 0 0 0 5px rgba(250, 246, 236, 0.85), inset 0 0 0 6px rgba(184, 149, 73, 0.34);
-  }
+  .date-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 320px; margin: 0 auto 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(169, 134, 60, 0.28); }
+  .date-meta { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); line-height: 1.45; }
+  .date-day { font-family: "Bodoni Moda", serif; font-size: 42px; line-height: 1; color: var(--gold-deep); padding: 0 10px; border-left: 1px solid rgba(169, 134, 60, 0.35); border-right: 1px solid rgba(169, 134, 60, 0.35); }
+  .time-line { font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin: 6px 0 14px; }
+  .celebration-at { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); margin: 0 0 3px; }
+  .venue { font-family: "Bodoni Moda", serif; font-size: 22px; font-weight: 400; color: #3d3022; margin: 0 0 4px; }
+  .address { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0 0 18px; }
 
-  /* Ornate Corner Medallions */
-  .corner {
-    position: absolute;
-    width: clamp(54px, 10vw, 84px);
-    height: clamp(54px, 10vw, 84px);
-    pointer-events: none;
-    z-index: 3;
-    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.8));
-  }
-  .corner.tl { top: 6px; left: 6px; }
-  .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
-  .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-  .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
-
-  /* Top, Bottom, Left, Right Diamond Crests */
-  .crest {
-    position: absolute;
-    pointer-events: none;
-    z-index: 3;
-  }
-  .crest.top {
-    left: 50%;
-    top: -11px;
-    width: 146px;
-    height: 26px;
-    transform: translateX(-50%);
-  }
-  .crest.bottom {
-    left: 50%;
-    bottom: -11px;
-    width: 146px;
-    height: 26px;
-    transform: translateX(-50%) scaleY(-1);
-  }
-  .crest-side {
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 14px;
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-    transform: translateY(-50%) rotate(45deg);
-    box-shadow: 0 0 0 3px var(--ivory), 0 0 0 4px rgba(184, 149, 73, 0.48);
-    z-index: 3;
-    pointer-events: none;
-  }
-  .crest-side.left { left: -7px; }
-  .crest-side.right { right: -7px; }
-
-  /* Card Typography */
-  .top-mark {
-    font-size: 11px;
-    letter-spacing: 0.36em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
-    margin: 0 0 12px;
-  }
-
-  .names-wrap {
-    margin: 6px 0 8px;
-  }
-
-  .couple-name {
-    font-family: "Bodoni Moda", Didot, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(46px, 9vw, 74px);
-    line-height: 1.04;
-    letter-spacing: 0.02em;
-    margin: 0;
-    background: linear-gradient(125deg, #6e5120 0%, #b89549 32%, #e6cb82 50%, #9b7732 72%, #6e5120 100%);
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: goldTextShimmer 6.5s linear infinite;
-    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
-  }
-
-  @keyframes goldTextShimmer {
-    0% { background-position: 0% center; }
-    100% { background-position: 220% center; }
-  }
-
-  .amp {
-    font-family: "Pinyon Script", "Bodoni Moda", cursive;
-    font-size: clamp(32px, 5.2vw, 42px);
-    line-height: 0.9;
-    color: var(--gold);
-    margin: 2px 0;
-  }
-
-  .divider-ornate {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 18px auto;
-    max-width: 240px;
-  }
-  .divider-ornate .line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold));
-  }
-  .divider-ornate .line.right {
-    background: linear-gradient(90deg, var(--gold), transparent);
-  }
-  .divider-ornate .dia {
-    width: 7px;
-    height: 7px;
-    background: var(--gold);
-    transform: rotate(45deg);
-    box-shadow: 0 0 0 3px rgba(184, 149, 73, 0.18);
-  }
-
-  .subtitle {
-    font-size: 13.5px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: #6b532d;
-    margin: 0;
-  }
-
-  .invite-copy {
-    font-family: "Pinyon Script", cursive;
-    font-size: clamp(24px, 4.4vw, 31px);
-    color: var(--muted);
-    margin: 10px auto 0;
-    line-height: 1.2;
-  }
-
-  /* Date Block */
-  .date-block {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(14px, 4vw, 26px);
-    margin: 24px auto 12px;
-    padding: 15px 10px;
-    border-top: 1px solid rgba(184, 149, 73, 0.36);
-    border-bottom: 1px solid rgba(184, 149, 73, 0.36);
-    max-width: 440px;
-  }
-
-  .date-side {
-    min-width: 84px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-size: 11px;
-    color: #6b5535;
-    line-height: 1.65;
-  }
-
-  .date-side strong {
-    display: block;
-    font-size: 14px;
-    letter-spacing: 0.14em;
-    color: #4f3d26;
-  }
-
-  .date-sep {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-  }
-  .date-sep .stem {
-    width: 1px;
-    height: 18px;
-    background: rgba(184, 149, 73, 0.55);
-  }
-  .date-sep .dot {
-    width: 5px;
-    height: 5px;
-    background: var(--gold);
-    transform: rotate(45deg);
-  }
-
-  .date-day {
-    font-family: "Bodoni Moda", serif;
-    font-size: clamp(46px, 8.5vw, 62px);
-    line-height: 0.9;
-    font-weight: 500;
-    color: var(--gold-deep);
-  }
-
-  .time {
-    font-size: 14.5px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #8f6e33;
-    margin: 12px 0 0;
-  }
-
-  .venue-label {
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
-    margin: 0 0 6px;
-  }
-
-  .venue {
-    font-family: "Bodoni Moda", serif;
-    font-size: clamp(22px, 4.6vw, 28px);
-    font-weight: 500;
-    color: #443422;
-    margin: 0 0 6px;
-    letter-spacing: 0.02em;
-  }
-
-  .address {
-    font-size: 13.5px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin: 0;
-  }
-
-  /* Action Buttons */
-  .actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 24px;
-  }
-
+  .card-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-    cursor: pointer;
-    font-family: "Libre Baskerville", serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 12px 22px;
-    border-radius: 999px;
-    transition: all 0.28s ease;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
+    font-family: "Cormorant Garamond", serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 9px 18px; border-radius: 999px; transition: transform 0.2s ease;
   }
+  .btn-gold { background: linear-gradient(135deg, #b89448, #8c6a27); color: #fffdf8; border: 1px solid #846324; }
+  .btn-outline { background: #fffdf8; color: var(--muted); border: 1px solid rgba(169, 134, 60, 0.5); }
+  .btn:hover { transform: translateY(-1px); }
 
-  .btn-primary {
-    background: linear-gradient(135deg, #c3a154 0%, #9b7732 100%);
-    color: #fffdf8;
-    border: 1px solid #96722d;
-    box-shadow: 0 6px 18px rgba(155, 119, 50, 0.24);
-  }
-  .btn-primary:hover,
-  .btn-primary:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(155, 119, 50, 0.34);
-    outline: none;
-  }
+  .countdown { max-width: 530px; margin: 34px auto 0; text-align: center; }
+  .countdown-title { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  .clock { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+  .circle { width: 78px; height: 78px; border-radius: 50%; background: rgba(255, 252, 245, 0.88); border: 1px solid rgba(169, 134, 60, 0.28); box-shadow: 0 8px 20px rgba(71, 57, 40, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .circle strong { font-family: "Bodoni Moda", serif; font-size: 24px; font-weight: 400; color: #5b472e; line-height: 1.05; }
+  .circle span { font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
-  .btn-secondary {
-    background: rgba(255, 252, 244, 0.88);
-    color: var(--gold-deep);
-    border: 1px solid rgba(184, 149, 73, 0.78);
-  }
-  .btn-secondary:hover,
-  .btn-secondary:focus-visible {
-    background: #f5ebd4;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(155, 119, 50, 0.16);
-    outline: none;
-  }
+  .game-box { max-width: 530px; margin: 28px auto 0; background: rgba(255, 252, 245, 0.94); border: 1px solid rgba(169, 134, 60, 0.35); box-shadow: 0 12px 30px rgba(71, 57, 40, 0.06); padding: 18px 20px 14px; }
+  .game-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .game-name { font-style: italic; font-size: 23px; color: #59462d; margin: 0; }
+  .hud { display: flex; align-items: center; gap: 10px; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .track { width: 82px; height: 5px; border-radius: 999px; background: rgba(169, 134, 60, 0.2); overflow: hidden; }
+  .track-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #d3b672, #7a2930); transition: width 0.14s linear; }
+  .stage { position: relative; width: 100%; height: 165px; overflow: hidden; border: 1px solid rgba(169, 134, 60, 0.22); background: linear-gradient(180deg, #fbf7ec 0%, #f4ebd5 72%, #e6d7b8 100%); cursor: pointer; touch-action: manipulation; user-select: none; }
+  #gameCanvas { display: block; width: 100%; height: 100%; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(252, 249, 241, 0.82); text-align: center; padding: 12px; }
+  .overlay.hidden { display: none; }
+  .overlay p { font-style: italic; font-size: 21px; margin: 0 0 4px; color: #523f27; }
+  .overlay .sub { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .game-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 0; }
+  .win-msg { font-style: italic; font-size: 15px; color: #6b4e29; margin: 0; display: none; }
+  .win-msg.show { display: block; }
+  .jump-btn { border: 1px solid rgba(169, 134, 60, 0.35); background: #fcf9f1; color: var(--muted); font-family: "Cormorant Garamond", serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; padding: 7px 16px; cursor: pointer; }
 
-  /* Live Countdown Pills */
-  .countdown {
-    max-width: 660px;
-    margin: 26px auto 0;
-    text-align: center;
-  }
+  .pdf-fab { position: fixed; right: 18px; bottom: 18px; z-index: 40; box-shadow: 0 8px 22px rgba(71, 57, 40, 0.18); }
 
-  .countdown .label {
-    font-size: 10.5px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
-    margin-bottom: 12px;
+  @page { size: 5in 7in; margin: 0; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: none !important; margin: 0; padding: 0; }
+    body::after, .petals, .countdown, .game-box, .card-actions, .pdf-fab { display: none !important; }
+    main { max-width: none; margin: 0; padding: 0; }
+    .invite-card { width: 5in; height: 7in; max-width: none; margin: 0; box-shadow: none; border: none; padding: 1.05in 0.65in 0.85in; }
   }
-
-  .clock {
-    display: flex;
-    justify-content: center;
-    gap: clamp(8px, 2.8vw, 18px);
-    flex-wrap: nowrap;
-  }
-
-  .unit {
-    min-width: clamp(66px, 16vw, 94px);
-    padding: 11px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(184, 149, 73, 0.52);
-    background: linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(243, 234, 214, 0.78));
-    box-shadow: 0 6px 20px rgba(98, 74, 34, 0.08), inset 0 1px 0 #fff;
-  }
-
-  .unit strong {
-    display: block;
-    font-family: "Bodoni Moda", serif;
-    font-size: clamp(22px, 4.8vw, 30px);
-    font-weight: 500;
-    color: var(--gold-deep);
-    line-height: 1.05;
-  }
-
-  .unit span {
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ============================
-     Bottom Interactive Mini-Game
-     ============================ */
-  .game-section {
-    max-width: 660px;
-    margin: 34px auto 0;
-    padding: 18px 18px 16px;
-    background: linear-gradient(160deg, rgba(255, 253, 248, 0.95) 0%, rgba(246, 238, 222, 0.92) 100%);
-    border: 1px solid rgba(184, 149, 73, 0.65);
-    box-shadow:
-      0 18px 46px rgba(84, 62, 28, 0.1),
-      inset 0 0 0 4px rgba(250, 246, 236, 0.8),
-      inset 0 0 0 5px rgba(184, 149, 73, 0.25);
-    border-radius: 6px;
-    position: relative;
-  }
-
-  .game-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-
-  .game-title {
-    font-family: "Bodoni Moda", serif;
-    font-style: italic;
-    font-size: 20px;
-    color: #5e4724;
-    margin: 0;
-  }
-
-  .game-hud {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .progress-bar {
-    width: 96px;
-    height: 7px;
-    border-radius: 999px;
-    background: rgba(184, 149, 73, 0.2);
-    border: 1px solid rgba(184, 149, 73, 0.45);
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    width: 0%;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #d8bc74, #b89549, #6f222c);
-    transition: width 0.12s linear;
-  }
-
-  .canvas-frame {
-    position: relative;
-    width: 100%;
-    height: 185px;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid rgba(184, 149, 73, 0.55);
-    background: linear-gradient(180deg, #fcf8ee 0%, #f7efe0 68%, #efe2c8 100%);
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  #gameCanvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Subtle overlay inside canvas */
-  .game-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
-    background: rgba(250, 246, 236, 0.78);
-    backdrop-filter: blur(2px);
-    transition: opacity 0.28s ease, visibility 0.28s ease;
-    pointer-events: auto;
-  }
-
-  .game-overlay.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .game-overlay p {
-    margin: 0 0 10px;
-    font-family: "Bodoni Moda", serif;
-    font-style: italic;
-    font-size: clamp(18px, 3.8vw, 22px);
-    color: #543e1f;
-  }
-
-  .game-overlay .sub {
-    font-family: "Libre Baskerville", serif;
-    font-style: normal;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .game-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-
-  .game-hint {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin: 0;
-  }
-
-  .win-caption {
-    font-family: "Bodoni Moda", serif;
-    font-style: italic;
-    font-size: 16px;
-    color: var(--burgundy);
-    margin: 0;
-    display: none;
-  }
-  .win-caption.show {
-    display: block;
-  }
-
-  .btn-game {
-    padding: 8px 16px;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-  }
-
-  /* Toast Notification (no alert()) */
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    transform: translate(-50%, 16px);
-    background: rgba(62, 49, 36, 0.94);
-    color: #fbf6ea;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    border: 1px solid rgba(229, 203, 133, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 50;
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  @media (max-width: 600px) {
-    .viewport-frame { inset: 8px; }
-    main { padding: 36px 16px 48px; }
-    .card-shell { padding: 8px; }
-    .card { padding: 44px 18px; }
-    .date-side { min-width: 68px; font-size: 10px; }
-    .canvas-frame { height: 168px; }
-    .game-section { padding: 14px 12px 12px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
-    }
-    .atmosphere { display: none; }
-    .couple-name { background: none; color: var(--gold-deep); }
-  }
+  @media (prefers-reduced-motion: reduce) { .petal { animation: none !important; display: none; } }
 </style>
 </head>
 <body>
 
-<div class="candle-glow" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
 
-<!-- Outer Architectural Frame with Diamond Corners -->
-<div class="viewport-frame" aria-hidden="true">
-  <span class="vp-diamond tl"></span>
-  <span class="vp-diamond tr"></span>
-  <span class="vp-diamond bl"></span>
-  <span class="vp-diamond br"></span>
-</div>
-
-<!-- Subtle Gold Dust Bokeh & Falling Petals -->
-<div class="atmosphere" id="atmosphere" aria-hidden="true"></div>
-
-<!-- Main Content -->
 <main>
-  <!-- Ornate Invitation Card -->
-  <div class="card-shell">
-    <section class="card" aria-label="Wedding Reception Details">
-      <!-- Top & Bottom Diamond Crests -->
-      <svg class="crest top" viewBox="0 0 150 28" aria-hidden="true">
-        <defs>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e5cb85"/>
-            <stop offset="50%" stop-color="#b89549"/>
-            <stop offset="100%" stop-color="#7f6127"/>
-          </linearGradient>
-        </defs>
-        <path d="M5 14 Q36 14 54 6 Q68 0 75 10 Q82 0 96 6 Q114 14 145 14" fill="none" stroke="url(#goldGrad)" stroke-width="1.3"/>
-        <path d="M22 14 Q45 20 75 24 Q105 20 128 14" fill="#faf6ec" stroke="url(#goldGrad)" stroke-width="1"/>
-        <polygon points="75,5 82,14 75,23 68,14" fill="url(#goldGrad)"/>
-        <circle cx="54" cy="14" r="2.2" fill="url(#goldGrad)"/>
-        <circle cx="96" cy="14" r="2.2" fill="url(#goldGrad)"/>
-      </svg>
-      <svg class="crest bottom" viewBox="0 0 150 28" aria-hidden="true">
-        <path d="M5 14 Q36 14 54 6 Q68 0 75 10 Q82 0 96 6 Q114 14 145 14" fill="none" stroke="url(#goldGrad)" stroke-width="1.3"/>
-        <path d="M22 14 Q45 20 75 24 Q105 20 128 14" fill="#faf6ec" stroke="url(#goldGrad)" stroke-width="1"/>
-        <polygon points="75,5 82,14 75,23 68,14" fill="url(#goldGrad)"/>
-        <circle cx="54" cy="14" r="2.2" fill="url(#goldGrad)"/>
-        <circle cx="96" cy="14" r="2.2" fill="url(#goldGrad)"/>
-      </svg>
-
-      <!-- Left & Right Midpoint Diamond Crests -->
-      <span class="crest-side left" aria-hidden="true"></span>
-      <span class="crest-side right" aria-hidden="true"></span>
-
-      <!-- Intricate SVG Filigree Corner Medallions -->
-      <svg class="corner tl" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
-          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
-          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
-          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
-          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
-          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
-          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
-          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
-        </g>
-      </svg>
-      <svg class="corner tr" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
-          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
-          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
-          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
-          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
-          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
-          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
-          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
-        </g>
-      </svg>
-      <svg class="corner bl" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
-          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
-          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
-          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
-          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
-          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
-          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
-          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
-        </g>
-      </svg>
-      <svg class="corner br" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 94 V22 Q6 6 22 6 H94" stroke-width="1.8"/>
-          <path d="M14 82 V28 Q14 14 28 14 H82" stroke-width="1" opacity="0.75"/>
-          <path d="M6 48 Q26 48 36 36 Q48 26 48 6" stroke-width="1.2"/>
-          <path d="M6 34 Q24 34 34 6" stroke-width="1"/>
-          <path d="M14 14 C28 16 32 30 18 32 C30 32 34 16 14 14 Z" fill="url(#goldGrad)" opacity="0.85"/>
-          <circle cx="38" cy="38" r="3" fill="url(#goldGrad)"/>
-          <circle cx="14" cy="60" r="2" fill="url(#goldGrad)"/>
-          <circle cx="60" cy="14" r="2" fill="url(#goldGrad)"/>
-        </g>
-      </svg>
-
-      <!-- Event Details -->
-      <p class="top-mark">With joy</p>
-      <div class="names-wrap">
-        <h1 class="couple-name">Anshul</h1>
-        <div class="amp">&amp;</div>
-        <h2 class="couple-name">Pooja</h2>
-      </div>
-
-      <div class="divider-ornate" aria-hidden="true">
-        <span class="line"></span>
-        <span class="dia"></span>
-        <span class="line right"></span>
-      </div>
-
-      <p class="subtitle">Wedding Reception</p>
-      <p class="invite-copy">Request the pleasure of your company</p>
-
-      <div class="date-block">
-        <div class="date-side">
-          <strong>Sunday</strong>
-          <span>January</span>
-        </div>
-        <div class="date-sep" aria-hidden="true">
-          <span class="stem"></span>
-          <span class="dot"></span>
-          <span class="stem"></span>
-        </div>
+  <article class="invite-card">
+    <div class="card-inner">
+      <p class="top-joy">With Joy</p>
+      <h1 class="couple">Anshul</h1>
+      <div class="amp">&amp;</div>
+      <h2 class="couple">Pooja</h2>
+      <div class="rule-diamond" aria-hidden="true"><i></i></div>
+      <p class="reception-label">Wedding Reception</p>
+      <p class="pleasure">Request the pleasure of your company</p>
+      <div class="date-grid">
+        <div class="date-meta">Sunday<br>January</div>
         <div class="date-day">24</div>
-        <div class="date-sep" aria-hidden="true">
-          <span class="stem"></span>
-          <span class="dot"></span>
-          <span class="stem"></span>
-        </div>
-        <div class="date-side">
-          <strong>2027</strong>
-          <span>Raipur</span>
-        </div>
+        <div class="date-meta">2027<br>Raipur</div>
       </div>
-
-      <p class="time">8:00 PM onwards</p>
-
-      <div class="divider-ornate" aria-hidden="true">
-        <span class="line"></span>
-        <span class="dia"></span>
-        <span class="line right"></span>
-      </div>
-
-      <p class="venue-label">Celebration at</p>
-      <p class="venue">Hotel Babylon International</p>
+      <p class="time-line">8:00 PM Onwards</p>
+      <p class="celebration-at">Celebration At</p>
+      <h3 class="venue">Hotel Babylon International</h3>
       <p class="address">VIP Road, Opp. Shri Ram Mandir<br>Raipur, Chhattisgarh, India</p>
-
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Babylon+International+VIP+Road+Opp+Shri+Ram+Mandir+Raipur" target="_blank" rel="noopener">
-          View Venue
-        </a>
-        <button class="btn btn-secondary" id="addCalBtn" type="button">
-          Add to Calendar
-        </button>
+      <div class="card-actions">
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Hotel+Babylon+International+VIP+Road+Opp+Shri+Ram+Mandir+Raipur" target="_blank" rel="noopener">View Venue</a>
+        <button class="btn btn-outline" id="calBtn" type="button">Add to Calendar</button>
       </div>
-    </section>
-  </div>
+    </div>
+  </article>
 
-  <!-- Live Countdown Pills -->
   <section class="countdown" aria-live="polite">
-    <div class="label">Counting down to the celebration</div>
+    <p class="countdown-title">Counting Down to the Celebration</p>
     <div class="clock">
-      <div class="unit"><strong id="days">--</strong><span>Days</span></div>
-      <div class="unit"><strong id="hours">--</strong><span>Hours</span></div>
-      <div class="unit"><strong id="minutes">--</strong><span>Minutes</span></div>
-      <div class="unit"><strong id="seconds">--</strong><span>Seconds</span></div>
+      <div class="circle"><strong id="days">--</strong><span>Days</span></div>
+      <div class="circle"><strong id="hours">--</strong><span>Hours</span></div>
+      <div class="circle"><strong id="minutes">--</strong><span>Minutes</span></div>
+      <div class="circle"><strong id="seconds">--</strong><span>Seconds</span></div>
     </div>
   </section>
 
-  <!-- Interactive Groom-to-Bride Mini-Game -->
-  <section class="game-section" aria-label="Run to Pooja Mini-Game">
-    <div class="game-header">
-      <h3 class="game-title">Run to Pooja</h3>
-      <div class="game-hud">
-        <div class="progress-wrap">
-          <span>Distance to Pooja</span>
-          <div class="progress-bar" aria-hidden="true">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-        <span id="scoreText">Hurdles: 0/8</span>
+  <section class="game-box" aria-label="Run to Pooja">
+    <div class="game-top">
+      <h2 class="game-name">Run to Pooja</h2>
+      <div class="hud">
+        <span>Distance to Pooja</span>
+        <div class="track" aria-hidden="true"><div class="track-fill" id="trackFill"></div></div>
+        <span id="hurdleLabel">Hurdles: 0/8</span>
       </div>
     </div>
 
-    <div class="canvas-frame" id="canvasFrame" role="button" tabindex="0" aria-label="Game area. Tap or press Space to jump.">
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="Game stage. Tap or press Space to jump.">
       <canvas id="gameCanvas"></canvas>
-
-      <!-- Idle / Game Over Overlay -->
-      <div class="game-overlay" id="gameOverlay">
-        <p id="overlayTitle">Help Anshul reach Pooja!</p>
-        <div class="sub" id="overlaySub">Jump the wedding hurdles to arrive at the floral arch</div>
-        <button class="btn btn-primary btn-game" id="overlayBtn" type="button">Play</button>
+      <div class="overlay" id="overlay">
+        <p id="overlayTitle">Run to Pooja</p>
+        <div class="sub" id="overlaySub">Randomized hurdles · Hold to jump higher · Down/S to drop</div>
+        <button class="btn btn-gold" id="overlayPlay" type="button">Play</button>
       </div>
     </div>
 
-    <div class="game-footer">
-      <p class="game-hint" id="gameHint">Tap canvas or press Space / Up Arrow to jump</p>
-      <p class="win-caption" id="winCaption">She said yes! See you on Jan 24 ✨</p>
-      <button class="btn btn-secondary btn-game" id="actionBtn" type="button">Play / Jump</button>
+    <div class="game-bottom">
+      <p class="hint" id="hint">Tap canvas or press Space / Up Arrow to jump</p>
+      <p class="win-msg" id="winMsg">She said yes! See you on Jan 24 ✨</p>
+      <button class="jump-btn" id="jumpBtn" type="button">Jump</button>
     </div>
   </section>
 </main>
 
-<!-- Toast Notification -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="btn btn-outline pdf-fab" id="pdfBtn" type="button">Save PDF</button>
 
 <script>
 (function () {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('pdfBtn').addEventListener('click', () => window.print());
 
-  /* 1. Toast Notification Helper (never uses alert()) */
-  const toast = document.getElementById('toast');
-  let toastTimer = null;
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-  }
+  document.getElementById('calBtn').addEventListener('click', () => {
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+      'DTSTART:20270124T143000Z', 'DTEND:20270124T183000Z',
+      'SUMMARY:Anshul & Pooja - Wedding Reception',
+      'LOCATION:Hotel Babylon International, VIP Road, Opp. Shri Ram Mandir, Raipur, Chhattisgarh, India',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Anshul-Pooja-Reception.ics';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
 
-  /* 2. Add to Calendar (.ics download for Jan 24, 2027, 8:00 PM IST) */
-  const addCalBtn = document.getElementById('addCalBtn');
-  if (addCalBtn) {
-    addCalBtn.addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Anshul and Pooja//Wedding Reception//EN',
-        'CALSCALE:GREGORIAN',
-        'BEGIN:VEVENT',
-        'UID:anshul-pooja-reception-20270124@invite',
-        'DTSTAMP:20261221T150000Z',
-        'DTSTART:20270124T143000Z',
-        'DTEND:20270124T183000Z',
-        'SUMMARY:Anshul & Pooja - Wedding Reception',
-        'LOCATION:Hotel Babylon International, VIP Road, Opp. Shri Ram Mandir, Raipur, Chhattisgarh, India',
-        'DESCRIPTION:With joy, request the pleasure of your company at the Wedding Reception of Anshul & Pooja. 8:00 PM onwards IST.',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      try {
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Anshul-and-Pooja-Reception.ics';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Calendar invite downloaded');
-      } catch (err) {
-        showToast('Unable to download calendar file');
-      }
-    });
-  }
-
-  /* 3. Atmospheric Gold Dust Bokeh & Falling Petals */
-  const atmo = document.getElementById('atmosphere');
-  if (atmo && !prefersReduced) {
-    for (let i = 0; i < 11; i++) {
-      const b = document.createElement('span');
-      b.className = 'bokeh';
-      const size = 18 + Math.random() * 42;
-      b.style.width = size + 'px';
-      b.style.height = size + 'px';
-      b.style.left = (Math.random() * 100) + '%';
-      b.style.top = (15 + Math.random() * 75) + '%';
-      b.style.animationDuration = (14 + Math.random() * 14) + 's';
-      b.style.animationDelay = (-Math.random() * 20) + 's';
-      atmo.appendChild(b);
-    }
-
-    for (let i = 0; i < 10; i++) {
+  // Dynamic falling petals on top of everything
+  const petalsHost = document.getElementById('petals');
+  if (petalsHost && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const shapes = ['shape-drop', 'shape-oval', 'shape-heart', 'shape-slender'];
+    const tints = ['', 'rose', 'blush', 'champagne'];
+    for (let i = 0; i < 26; i++) {
       const p = document.createElement('i');
-      p.className = 'petal';
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.animationDuration = (17 + Math.random() * 18) + 's';
-      p.style.animationDelay = (-Math.random() * 30) + 's';
-      p.style.transform = 'scale(' + (0.65 + Math.random() * 0.65) + ')';
-      atmo.appendChild(p);
+      const shape = shapes[i % shapes.length];
+      const tint = tints[Math.floor(Math.random() * tints.length)];
+      p.className = ['petal', shape, tint].filter(Boolean).join(' ');
+      const w = shape === 'shape-slender' ? 5 + Math.random() * 4 : 7 + Math.random() * 7;
+      const ratio = shape === 'shape-slender' ? 2.1 : shape === 'shape-heart' ? 1.1 : 1.35 + Math.random() * 0.25;
+      p.style.width = w.toFixed(1) + 'px';
+      p.style.height = (w * ratio).toFixed(1) + 'px';
+      p.style.left = (Math.random() * 100).toFixed(2) + '%';
+      p.style.setProperty('--drift', (18 + Math.random() * 34).toFixed(0) + 'px');
+      p.style.animationDuration = (11 + Math.random() * 11).toFixed(1) + 's';
+      p.style.animationDelay = (-Math.random() * 22).toFixed(1) + 's';
+      petalsHost.appendChild(p);
     }
   }
 
-  /* 4. Live Countdown Clock */
-  const targetTime = new Date('2027-01-24T20:00:00+05:30').getTime();
-  function tickCountdown() {
-    const diff = Math.max(0, targetTime - Date.now());
-    const vals = {
-      days: Math.floor(diff / 86400000),
-      hours: Math.floor(diff / 3600000) % 24,
-      minutes: Math.floor(diff / 60000) % 60,
-      seconds: Math.floor(diff / 1000) % 60
-    };
-    Object.keys(vals).forEach(k => {
-      const el = document.getElementById(k);
-      if (el) el.textContent = String(vals[k]).padStart(2, '0');
-    });
+  // Countdown
+  const target = new Date('2027-01-24T20:00:00+05:30').getTime();
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('hours').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
   }
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
+  tick();
+  setInterval(tick, 1000);
 
-  /* =========================================================
-     5. "Run to Pooja" Mini-Game (Chrome Dino Style)
-     ========================================================= */
-  const canvasFrame = document.getElementById('canvasFrame');
+  // Game
+  const stage = document.getElementById('stage');
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
-  const gameOverlay = document.getElementById('gameOverlay');
+  const overlay = document.getElementById('overlay');
   const overlayTitle = document.getElementById('overlayTitle');
   const overlaySub = document.getElementById('overlaySub');
-  const overlayBtn = document.getElementById('overlayBtn');
-  const actionBtn = document.getElementById('actionBtn');
-  const progressFill = document.getElementById('progressFill');
-  const scoreText = document.getElementById('scoreText');
-  const gameHint = document.getElementById('gameHint');
-  const winCaption = document.getElementById('winCaption');
+  const overlayPlay = document.getElementById('overlayPlay');
+  const jumpBtn = document.getElementById('jumpBtn');
+  const trackFill = document.getElementById('trackFill');
+  const hurdleLabel = document.getElementById('hurdleLabel');
+  const hint = document.getElementById('hint');
+  const winMsg = document.getElementById('winMsg');
 
-  const GOAL_HURDLES = 8;
-  const GRAVITY = 1520;
-  const JUMP_VEL = -545;
-
-  let width = 620;
-  let height = 185;
-  let groundY = 148;
-
-  // Game state: 'idle' | 'playing' | 'gameover' | 'approach' | 'celebrate' | 'walkback'
-  let state = 'idle';
-  let scrollX = 0;
-  let speed = 255;
-  let runTime = 0;
-  let clearedCount = 0;
-  let spawnedCount = 0;
-  let nextSpawnTimer = 0.8;
-  let stumbleTimer = 0;
-  let celebrateTimer = 0;
-
-  // Groom physics
-  const groom = {
-    x: 84,
-    y: 0,
-    vy: 0,
-    w: 26,
-    h: 52,
-    grounded: true
-  };
-
-  // Bride & Floral Arch (enter on right when approaching finish)
-  const arch = {
-    x: 760,
-    targetX: 460
-  };
-  const bride = {
-    x: 760,
-    facingRight: false
-  };
-
+  const GOAL = 8, GRAVITY = 1700, FAST_FALL = 3500, JUMP_VEL = -575;
+  let width = 490, height = 165, groundY = 136;
+  let state = 'idle', speed = 265, time = 0, cleared = 0, best = 0;
+  let spawnTimer = 0.7, lastTime = 0, fastFall = false, lastType = '';
+  const groom = { x: 76, y: 136, vy: 0, grounded: true };
+  const arch = { x: 560, targetX: 375 };
+  const bride = { x: 575, y: 136 };
   let hurdles = [];
-  let particles = [];
-  let bgDecor = [];
 
-  function initBgDecor() {
-    bgDecor = [];
-    for (let i = 0; i < 8; i++) {
-      bgDecor.push({
-        x: i * 110 + Math.random() * 40,
-        size: 16 + Math.random() * 22,
-        type: i % 2 === 0 ? 'bush' : 'spark'
-      });
-    }
-  }
-  initBgDecor();
-
-  function resizeCanvas() {
-    const rect = canvasFrame.getBoundingClientRect();
+  function resize() {
+    const r = stage.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.max(280, rect.width);
-    height = Math.max(150, rect.height);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    width = Math.max(260, r.width); height = Math.max(145, r.height);
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    groundY = height - 34;
+    groundY = height - 28;
     if (groom.grounded) groom.y = groundY;
-    arch.targetX = Math.max(width * 0.72, groom.x + 170);
+    bride.y = groundY;
+    arch.targetX = Math.max(width * 0.68, groom.x + 170);
   }
-
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  function resetGame() {
-    state = 'playing';
-    scrollX = 0;
-    speed = width < 480 ? 225 : 265;
-    runTime = 0;
-    clearedCount = 0;
-    spawnedCount = 0;
-    nextSpawnTimer = 0.75;
-    stumbleTimer = 0;
-    celebrateTimer = 0;
-
-    groom.x = Math.min(92, width * 0.16);
-    groom.y = groundY;
-    groom.vy = 0;
-    groom.grounded = true;
-
-    hurdles = [];
-    particles = [];
-
-    arch.targetX = Math.max(width * 0.74, groom.x + 185);
-    arch.x = width + 110;
-    bride.x = arch.x;
-    bride.facingRight = false;
-
-    updateHud();
-    gameOverlay.classList.add('hidden');
-    winCaption.classList.remove('show');
-    gameHint.style.display = 'block';
-    actionBtn.textContent = 'Jump';
-  }
+  window.addEventListener('resize', resize); resize();
 
   function updateHud() {
-    const pct = Math.min(100, Math.round((clearedCount / GOAL_HURDLES) * 100));
-    progressFill.style.width = (state === 'celebrate' || state === 'walkback' ? 100 : pct) + '%';
-    scoreText.textContent = 'Hurdles: ' + Math.min(clearedCount, GOAL_HURDLES) + '/' + GOAL_HURDLES;
+    const pct = state === 'together' ? 100 : Math.min(100, Math.round((cleared / GOAL) * 100));
+    trackFill.style.width = pct + '%';
+    hurdleLabel.textContent = `Hurdles: ${Math.min(cleared, GOAL)}/${GOAL}${best ? ` · Best ${best}` : ''}`;
+  }
+
+  function startGame() {
+    state = 'playing'; speed = width < 440 ? 235 : 275; time = 0; cleared = 0;
+    spawnTimer = 0.55 + Math.random() * 0.35; lastTime = performance.now(); fastFall = false; lastType = '';
+    groom.x = Math.min(78, width * 0.16); groom.y = groundY; groom.vy = 0; groom.grounded = true;
+    arch.x = width + 110; bride.x = arch.x + 18; hurdles = [];
+    updateHud(); overlay.classList.add('hidden'); winMsg.classList.remove('show'); hint.style.display = 'block'; jumpBtn.textContent = 'Jump';
+  }
+
+  function pickType() {
+    const pool = [
+      { t: 'gift', w: 26 }, { t: 'urn', w: 22 },
+      { t: 'double_gift', w: cleared >= 2 ? 18 : 6 },
+      { t: 'garland', w: cleared >= 3 ? 20 : 0 }
+    ].filter(x => x.w > 0 && x.t !== lastType);
+    const total = pool.reduce((s, x) => s + x.w, 0);
+    let r = Math.random() * total;
+    for (const item of pool) { r -= item.w; if (r <= 0) { lastType = item.t; return item.t; } }
+    return 'gift';
   }
 
   function spawnHurdle() {
-    const types = ['gifts', 'urn', 'rope', 'lantern'];
-    const type = types[spawnedCount % types.length];
-    let w = 24, h = 30;
-    if (type === 'gifts') { w = 28; h = 32; }
-    else if (type === 'urn') { w = 24; h = 30; }
-    else if (type === 'rope') { w = 32; h = 26; }
-    else if (type === 'lantern') { w = 20; h = 32; }
-
-    hurdles.push({
-      x: width + 30,
-      w,
-      h,
-      type,
-      passed: false
-    });
-    spawnedCount++;
+    const t = pickType(), diff = Math.min(1, cleared / GOAL);
+    if (t === 'double_gift') hurdles.push({ x: width + 20, w: 42, h: 24, offset: 0, t, passed: false });
+    else if (t === 'garland') hurdles.push({ x: width + 20, w: 32, h: 18, offset: 36 + Math.random() * 8, t, passed: false });
+    else hurdles.push({ x: width + 20, w: 22, h: 22 + Math.random() * 8, offset: 0, t, passed: false });
+    const minGap = Math.max(150, speed * (0.56 - diff * 0.1));
+    spawnTimer = (minGap + Math.random() * (125 + Math.random() * 110)) / speed;
   }
 
-  function spawnCelebrationBurst(cx, cy) {
-    for (let i = 0; i < 24; i++) {
-      const isHeart = i % 3 === 0;
-      particles.push({
-        x: cx + (Math.random() - 0.5) * 34,
-        y: cy - 10 + (Math.random() - 0.5) * 20,
-        vx: (Math.random() - 0.5) * 110,
-        vy: -70 - Math.random() * 115,
-        size: isHeart ? 7 + Math.random() * 4 : 3 + Math.random() * 3.5,
-        life: 1.6 + Math.random() * 1.1,
-        maxLife: 2.7,
-        kind: isHeart ? 'heart' : 'confetti',
-        color: ['#b89549', '#e5cb85', '#9e4750', '#c78b80'][i % 4]
-      });
-    }
+  function trigger() {
+    if (state === 'idle' || state === 'gameover' || state === 'together') { startGame(); return; }
+    if ((state === 'playing' || state === 'approach') && groom.grounded) { groom.vy = JUMP_VEL; groom.grounded = false; fastFall = false; }
   }
+  function release() { if (groom.vy < -210) groom.vy *= 0.58; }
 
-  function triggerJumpOrStart() {
-    if (state === 'idle' || state === 'gameover' || state === 'walkback') {
-      resetGame();
-      return;
-    }
-    if (state === 'playing' || state === 'approach') {
-      if (groom.grounded) {
-        groom.vy = JUMP_VEL;
-        groom.grounded = false;
-      }
-    }
-  }
-
-  // Controls
-  canvasFrame.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
-    triggerJumpOrStart();
-  });
-  overlayBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    resetGame();
-  });
-  actionBtn.addEventListener('click', () => {
-    triggerJumpOrStart();
-  });
+  stage.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) trigger(); });
+  window.addEventListener('pointerup', release);
+  overlayPlay.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+  jumpBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); trigger(); });
+  jumpBtn.addEventListener('pointerup', release);
 
   window.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' || e.code === 'ArrowUp') {
-      // Prevent page scroll while interacting with game
-      const activeTag = document.activeElement ? document.activeElement.tagName : '';
-      if (activeTag !== 'A' && (state === 'playing' || state === 'approach' || state === 'gameover' || document.activeElement === canvasFrame)) {
-        e.preventDefault();
-        triggerJumpOrStart();
-      }
+    if (e.target.tagName === 'A') return;
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+      if (state !== 'idle' || document.activeElement === stage) { e.preventDefault(); if (!e.repeat) trigger(); }
+    } else if ((e.code === 'ArrowDown' || e.code === 'KeyS') && (state === 'playing' || state === 'approach')) {
+      e.preventDefault(); fastFall = true; if (!groom.grounded && groom.vy < 260) groom.vy = 260;
     }
   });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') release();
+    if (e.code === 'ArrowDown' || e.code === 'KeyS') fastFall = false;
+  });
 
-  /* Drawing Helpers */
-  function drawSkyAndGround() {
-    // Subtle sun / moon glow
-    const grad = ctx.createRadialGradient(width * 0.82, 42, 4, width * 0.82, 42, 72);
-    grad.addColorStop(0, 'rgba(229, 203, 133, 0.45)');
-    grad.addColorStop(1, 'rgba(229, 203, 133, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    // Distant garden mounds
-    bgDecor.forEach(d => {
-      if (d.type === 'bush') {
-        ctx.fillStyle = 'rgba(184, 149, 73, 0.14)';
-        ctx.beginPath();
-        ctx.arc(d.x, groundY, d.size, Math.PI, 0);
-        ctx.fill();
-      } else {
-        ctx.fillStyle = 'rgba(200, 165, 88, 0.35)';
-        ctx.beginPath();
-        ctx.arc(d.x, groundY - d.size * 1.4, 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-
-    // Golden garden path
-    ctx.fillStyle = 'rgba(216, 190, 130, 0.32)';
-    ctx.fillRect(0, groundY, width, height - groundY);
-
-    ctx.strokeStyle = '#b89549';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(0, groundY);
-    ctx.lineTo(width, groundY);
-    ctx.stroke();
-
-    // Dashed path accents scrolling
-    ctx.strokeStyle = 'rgba(155, 119, 50, 0.32)';
-    ctx.lineWidth = 1;
-    const step = 36;
-    const offset = scrollX % step;
-    for (let x = -offset; x < width; x += step) {
-      ctx.beginPath();
-      ctx.moveTo(x, groundY + 11);
-      ctx.lineTo(x + 14, groundY + 11);
-      ctx.stroke();
-    }
+  function drawScenery() {
+    const sun = ctx.createRadialGradient(width * 0.62, 42, 6, width * 0.62, 42, 74);
+    sun.addColorStop(0, 'rgba(229, 203, 133, 0.55)'); sun.addColorStop(1, 'rgba(229, 203, 133, 0)');
+    ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(width * 0.62, 42, 74, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(214, 194, 152, 0.35)';
+    ctx.beginPath(); ctx.arc(width * 0.44, groundY, 22, Math.PI, 0); ctx.arc(width * 0.49, groundY, 15, Math.PI, 0); ctx.arc(width * 0.85, groundY, 26, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = 'rgba(196, 173, 126, 0.35)'; ctx.fillRect(0, groundY, width, height - groundY);
+    ctx.strokeStyle = 'rgba(169, 134, 60, 0.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(width, groundY); ctx.stroke();
   }
 
   function drawHurdle(h) {
-    const x = h.x;
-    const y = groundY;
-    ctx.save();
-
-    if (h.type === 'gifts') {
-      // Stacked wedding gift boxes
-      ctx.fillStyle = '#fbf5e6';
-      ctx.strokeStyle = '#b89549';
-      ctx.lineWidth = 1.2;
-      ctx.fillRect(x, y - 18, h.w, 18);
-      ctx.strokeRect(x, y - 18, h.w, 18);
-      ctx.fillStyle = '#8b2b37';
-      ctx.fillRect(x + h.w / 2 - 2, y - 18, 4, 18);
-
-      ctx.fillStyle = '#f2e3c2';
-      ctx.fillRect(x + 4, y - h.h, h.w - 8, 14);
-      ctx.strokeRect(x + 4, y - h.h, h.w - 8, 14);
-      ctx.fillStyle = '#b89549';
-      ctx.fillRect(x + h.w / 2 - 1.5, y - h.h, 3, 14);
-    } else if (h.type === 'urn') {
-      // Gold floral urn
-      ctx.fillStyle = '#c4a253';
-      ctx.beginPath();
-      ctx.moveTo(x + 5, y);
-      ctx.lineTo(x + h.w - 5, y);
-      ctx.lineTo(x + h.w - 2, y - 18);
-      ctx.lineTo(x + 2, y - 18);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#9e4750';
-      ctx.beginPath();
-      ctx.arc(x + h.w / 2, y - 22, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#e5cb85';
-      ctx.beginPath();
-      ctx.arc(x + h.w / 2 - 5, y - 19, 4, 0, Math.PI * 2);
-      ctx.arc(x + h.w / 2 + 5, y - 19, 4, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (h.type === 'rope') {
-      // Velvet rope stanchion
-      ctx.fillStyle = '#b89549';
-      ctx.fillRect(x + 2, y - h.h, 3.5, h.h);
-      ctx.fillRect(x + h.w - 5.5, y - h.h, 3.5, h.h);
-      ctx.beginPath();
-      ctx.arc(x + 3.8, y - h.h, 3, 0, Math.PI * 2);
-      ctx.arc(x + h.w - 3.8, y - h.h, 3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#6f222c';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(x + 4, y - h.h + 6);
-      ctx.quadraticCurveTo(x + h.w / 2, y - 6, x + h.w - 4, y - h.h + 6);
-      ctx.stroke();
+    const top = groundY - h.offset - h.h; ctx.save();
+    if (h.t === 'garland') {
+      ctx.strokeStyle = 'rgba(169, 134, 60, 0.6)'; ctx.beginPath(); ctx.moveTo(h.x + 4, 0); ctx.lineTo(h.x + 4, top); ctx.moveTo(h.x + h.w - 4, 0); ctx.lineTo(h.x + h.w - 4, top); ctx.stroke();
+      ctx.fillStyle = '#8b4d52'; ctx.fillRect(h.x, top, h.w, h.h);
+    } else if (h.t === 'urn') {
+      ctx.fillStyle = '#9e6b43'; ctx.beginPath(); ctx.ellipse(h.x + h.w / 2, top + h.h * 0.62, h.w * 0.42, h.h * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#dfc47e'; ctx.fillRect(h.x + h.w * 0.28, top + 2, h.w * 0.44, 4);
     } else {
-      // Decorative lantern
-      ctx.fillStyle = '#7f6127';
-      ctx.fillRect(x + 3, y - 5, h.w - 6, 5);
-      ctx.fillStyle = 'rgba(229, 203, 133, 0.72)';
-      ctx.strokeStyle = '#7f6127';
-      ctx.lineWidth = 1.2;
-      ctx.fillRect(x + 4, y - 24, h.w - 8, 19);
-      ctx.strokeRect(x + 4, y - 24, h.w - 8, 19);
-      ctx.fillStyle = '#6f222c';
-      ctx.beginPath();
-      ctx.moveTo(x + 2, y - 24);
-      ctx.lineTo(x + h.w / 2, y - h.h);
-      ctx.lineTo(x + h.w - 2, y - 24);
-      ctx.closePath();
-      ctx.fill();
+      ctx.fillStyle = '#fbf7ee'; ctx.strokeStyle = '#b59247'; ctx.fillRect(h.x, top, h.w, h.h); ctx.strokeRect(h.x, top, h.w, h.h);
+      ctx.fillStyle = '#c89b46'; ctx.fillRect(h.x + h.w * 0.5 - 2, top, 4, h.h);
+      if (h.t === 'double_gift') ctx.fillRect(h.x + h.w * 0.2, top, 3, h.h);
     }
     ctx.restore();
   }
 
   function drawArch(cx) {
-    ctx.save();
-    const h = 88;
-    const w = 72;
-    // Shadow
-    ctx.fillStyle = 'rgba(108, 87, 49, 0.14)';
-    ctx.beginPath();
-    ctx.ellipse(cx, groundY + 1, 42, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Gold pillars
-    ctx.strokeStyle = '#b89549';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(cx - w / 2, groundY);
-    ctx.lineTo(cx - w / 2, groundY - h + 30);
-    ctx.arc(cx, groundY - h + 30, w / 2, Math.PI, 0, false);
-    ctx.lineTo(cx + w / 2, groundY);
-    ctx.stroke();
-
-    // Floral garlands along arch top
-    const flowers = [
-      [-34, -58, '#c78b80'], [-24, -76, '#e5cb85'], [-10, -86, '#9e4750'],
-      [0, -88, '#e5cb85'], [12, -85, '#c78b80'], [25, -75, '#9e4750'], [34, -58, '#e5cb85']
-    ];
-    flowers.forEach(([ox, oy, col]) => {
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(cx + ox, groundY + oy, 5.5, 0, Math.PI * 2);
-      ctx.fill();
+    ctx.save(); ctx.strokeStyle = '#b59247'; ctx.lineWidth = 2.6; ctx.beginPath();
+    ctx.moveTo(cx - 28, groundY); ctx.lineTo(cx - 28, groundY - 46); ctx.arc(cx, groundY - 46, 28, Math.PI, 0); ctx.lineTo(cx + 28, groundY); ctx.stroke();
+    ['#d89486', '#e5cb85', '#8b4d52', '#e5cb85', '#d89486'].forEach((c, i) => {
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(cx - 24 + i * 12, groundY - 73 + Math.abs(i - 2) * 3, 4, 0, Math.PI * 2); ctx.fill();
     });
     ctx.restore();
   }
 
-  function drawGroom(x, footY, isRunning, facingRight, holdingHand, stumble) {
-    ctx.save();
-    ctx.translate(x, footY);
-    if (!facingRight) ctx.scale(-1, 1);
-    if (stumble) ctx.rotate(-0.35);
-
-    // Shadow
-    ctx.fillStyle = 'rgba(108, 87, 49, 0.18)';
-    ctx.beginPath();
-    ctx.ellipse(0, 1, 12, 2.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    const swing = isRunning ? Math.sin(runTime * 15) * 6.5 : 0;
-
-    // Legs
-    ctx.strokeStyle = '#efe5cf';
-    ctx.lineWidth = 4.2;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-3, -15);
-    ctx.lineTo(-4 - swing, -2);
-    ctx.moveTo(3, -15);
-    ctx.lineTo(4 + swing, -2);
-    ctx.stroke();
-
-    // Juttis (shoes)
-    ctx.fillStyle = '#9b7732';
-    ctx.fillRect(-7 - swing, -3, 6, 3);
-    ctx.fillRect(2 + swing, -3, 6, 3);
-
-    // Sherwani body
-    ctx.fillStyle = '#fbf7ee';
-    ctx.strokeStyle = '#b89549';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(-7, -38);
-    ctx.lineTo(7, -38);
-    ctx.lineTo(9.5, -13);
-    ctx.lineTo(-9.5, -13);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Burgundy stole
-    ctx.strokeStyle = '#6f222c';
-    ctx.lineWidth = 2.6;
-    ctx.beginPath();
-    ctx.moveTo(-5, -37);
-    ctx.quadraticCurveTo(2, -29, 7, -35);
-    ctx.lineTo(9, -18);
-    ctx.stroke();
-
-    // Arm (extended slightly if holding hand)
-    if (holdingHand) {
-      ctx.strokeStyle = '#fbf7ee';
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      ctx.moveTo(6, -34);
-      ctx.lineTo(17, -26);
-      ctx.stroke();
-    }
-
-    // Head
-    ctx.fillStyle = '#d9a684';
-    ctx.beginPath();
-    ctx.arc(0, -45, 6.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Turban (Safa) + Kalgi
-    ctx.fillStyle = '#efe2bf';
-    ctx.strokeStyle = '#b89549';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(0, -48, 6.8, Math.PI * 1.05, Math.PI * 1.95);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#6f222c';
-    ctx.beginPath();
-    ctx.arc(2.5, -51, 2, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
+  function drawGroom(x, footY, running, stumble) {
+    ctx.save(); ctx.translate(x, footY); if (stumble) ctx.rotate(-0.25);
+    const leg = running ? Math.sin(time * 15) * 5 : 0;
+    ctx.strokeStyle = '#473928'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-2.5, -12); ctx.lineTo(-3.5 - leg, 0); ctx.moveTo(2.5, -12); ctx.lineTo(3.5 + leg, 0); ctx.stroke();
+    ctx.fillStyle = '#fbf6ea'; ctx.strokeStyle = '#b59247'; ctx.fillRect(-6.5, -29, 13, 18); ctx.strokeRect(-6.5, -29, 13, 18);
+    ctx.fillStyle = '#8b4d52'; ctx.fillRect(-2, -29, 4, 18);
+    ctx.fillStyle = '#deb597'; ctx.beginPath(); ctx.arc(0, -34, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8b4d52'; ctx.fillRect(-6, -39, 12, 3.5); ctx.restore();
   }
 
-  function drawBride(x, footY, isWalking, facingRight, holdingHand) {
-    ctx.save();
-    ctx.translate(x, footY);
-    if (!facingRight) ctx.scale(-1, 1);
-
-    // Shadow
-    ctx.fillStyle = 'rgba(108, 87, 49, 0.18)';
-    ctx.beginPath();
-    ctx.ellipse(0, 1, 14, 2.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    const sway = isWalking ? Math.sin(runTime * 11) * 1.8 : 0;
-
-    // Burgundy lehenga skirt
-    ctx.fillStyle = '#6f222c';
-    ctx.strokeStyle = '#e5cb85';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(-6, -30);
-    ctx.lineTo(6, -30);
-    ctx.lineTo(14 + sway, -1);
-    ctx.lineTo(-14 + sway, -1);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Gold border trim
-    ctx.fillStyle = '#d4b366';
-    ctx.beginPath();
-    ctx.moveTo(-13 + sway, -5);
-    ctx.lineTo(13 + sway, -5);
-    ctx.lineTo(14 + sway, -1);
-    ctx.lineTo(-14 + sway, -1);
-    ctx.closePath();
-    ctx.fill();
-
-    // Blouse
-    ctx.fillStyle = '#8b2b37';
-    ctx.fillRect(-6, -38, 12, 9);
-
-    // Dupatta drape
-    ctx.fillStyle = 'rgba(158, 71, 80, 0.65)';
-    ctx.beginPath();
-    ctx.moveTo(-6, -47);
-    ctx.quadraticCurveTo(-14, -30, -10, -10);
-    ctx.lineTo(-5, -28);
-    ctx.closePath();
-    ctx.fill();
-
-    if (holdingHand) {
-      ctx.strokeStyle = '#d9a684';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(-6, -32);
-      ctx.lineTo(-16, -26);
-      ctx.stroke();
-    }
-
-    // Head + bun
-    ctx.fillStyle = '#d9a684';
-    ctx.beginPath();
-    ctx.arc(0, -44, 5.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#2c1f16';
-    ctx.beginPath();
-    ctx.arc(-5, -45, 3.6, 0, Math.PI * 2);
-    ctx.fill();
-    // Maang tikka
-    ctx.fillStyle = '#e5cb85';
-    ctx.beginPath();
-    ctx.arc(2.5, -49, 1.3, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
+  function drawBride(x, footY, stride) {
+    ctx.save(); ctx.translate(x, footY); ctx.translate(0, -Math.abs(Math.sin(stride)) * 2);
+    ctx.fillStyle = '#7d242e'; ctx.beginPath(); ctx.moveTo(-5, -24); ctx.lineTo(-10, 0); ctx.lineTo(10, 0); ctx.lineTo(5, -24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e5cb85'; ctx.fillRect(-9.5, -3, 19, 2.5);
+    ctx.fillStyle = '#e3b89a'; ctx.beginPath(); ctx.arc(0, -32, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
 
-  function drawParticles(dt) {
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.life -= dt;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-      p.vy += 120 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
+  function hit(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
 
-      const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = p.color;
-      if (p.kind === 'heart') {
-        const s = p.size * 0.55;
-        ctx.translate(p.x, p.y);
-        ctx.beginPath();
-        ctx.moveTo(0, s);
-        ctx.bezierCurveTo(-s * 2, -s, -s, -s * 2.2, 0, -s * 0.6);
-        ctx.bezierCurveTo(s, -s * 2.2, s * 2, -s, 0, s);
-        ctx.fill();
-      } else {
-        ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
-      }
-      ctx.restore();
-    }
-  }
-
-  /* Main 60fps Game Loop */
-  let lastTime = performance.now();
-  function gameLoop(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-    runTime += dt;
-
-    // Update physics & state
+  function update(dt) {
     if (state === 'playing' || state === 'approach') {
-      scrollX += speed * dt;
-      bgDecor.forEach(d => {
-        d.x -= speed * 0.35 * dt;
-        if (d.x < -30) d.x = width + 30;
-      });
-
-      // Groom jump physics
-      if (!groom.grounded) {
-        groom.vy += GRAVITY * dt;
-        groom.y += groom.vy * dt;
-        if (groom.y >= groundY) {
-          groom.y = groundY;
-          groom.vy = 0;
-          groom.grounded = true;
-        }
-      }
-
+      time += dt; groom.vy += (fastFall ? FAST_FALL : GRAVITY) * dt; groom.y += groom.vy * dt;
+      if (groom.y >= groundY) { groom.y = groundY; groom.vy = 0; groom.grounded = true; fastFall = false; }
       if (state === 'playing') {
-        nextSpawnTimer -= dt;
-        if (nextSpawnTimer <= 0 && spawnedCount < GOAL_HURDLES) {
-          spawnHurdle();
-          nextSpawnTimer = 1.25 + Math.random() * 0.65;
-        }
-
-        for (let i = hurdles.length - 1; i >= 0; i--) {
-          const h = hurdles[i];
+        spawnTimer -= dt; if (spawnTimer <= 0 && cleared < GOAL) spawnHurdle();
+        const gBox = { x: groom.x - 6, y: groom.y - 32, w: 12, h: 30 };
+        for (const h of hurdles) {
           h.x -= speed * dt;
-
-          // Forgiving hitbox collision check
-          const gLeft = groom.x - 8;
-          const gRight = groom.x + 8;
-          const gBottom = groom.y;
-          const hLeft = h.x + 4;
-          const hRight = h.x + h.w - 4;
-          const hTop = groundY - h.h + 5;
-
-          if (gRight > hLeft && gLeft < hRight && gBottom > hTop) {
+          const hBox = { x: h.x + 3, y: groundY - h.offset - h.h + 3, w: h.w - 6, h: h.h - 4 };
+          if (hit(gBox, hBox)) {
             state = 'gameover';
-            stumbleTimer = 1;
-            overlayTitle.textContent = 'Oops! Try again';
-            overlaySub.textContent = 'Pooja is waiting at the floral arch';
-            overlayBtn.textContent = 'Try Again';
-            gameOverlay.classList.remove('hidden');
-            actionBtn.textContent = 'Restart';
+            overlayTitle.textContent = `Missed hurdle ${cleared + 1}`;
+            overlaySub.textContent = `Speed ${Math.round(speed)}`;
+            overlayPlay.textContent = 'Play Again';
+            overlay.classList.remove('hidden'); jumpBtn.textContent = 'Retry';
             break;
           }
-
-          if (!h.passed && h.x + h.w < groom.x - 10) {
-            h.passed = true;
-            clearedCount++;
-            updateHud();
-          }
-
-          if (h.x + h.w < -30) {
-            hurdles.splice(i, 1);
+          if (!h.passed && h.x + h.w < groom.x - 8) {
+            h.passed = true; cleared++; if (cleared > best) best = cleared;
+            speed = Math.min(420, speed + 11 + Math.random() * 4); updateHud();
+            if (cleared >= GOAL) state = 'approach';
           }
         }
-
-        if (clearedCount >= GOAL_HURDLES && hurdles.length === 0) {
-          state = 'approach';
-        }
-      } else if (state === 'approach') {
-        arch.x -= speed * 0.72 * dt;
-        bride.x = arch.x;
-        if (arch.x <= arch.targetX) {
-          arch.x = arch.targetX;
-          bride.x = arch.x;
-          state = 'celebrate';
-          celebrateTimer = 0;
-          groom.y = groundY;
-          groom.grounded = true;
-          updateHud();
-          spawnCelebrationBurst(bride.x - 16, groundY - 52);
-          gameHint.style.display = 'none';
-          winCaption.classList.add('show');
-          actionBtn.textContent = 'Play Again';
+        hurdles = hurdles.filter(h => h.x + h.w > -30);
+      } else {
+        arch.x += (arch.targetX - arch.x) * Math.min(1, dt * 4); bride.x = arch.x + 16;
+        groom.x += Math.min(speed * 0.7 * dt, (bride.x - 20) - groom.x);
+        if (Math.abs(groom.x - (bride.x - 20)) < 4 && groom.grounded) {
+          state = 'together'; updateHud(); winMsg.classList.add('show'); hint.style.display = 'none'; jumpBtn.textContent = 'Play Again';
         }
       }
-    } else if (state === 'celebrate') {
-      celebrateTimer += dt;
-      // Gently step groom up to bride
-      const meetX = bride.x - 28;
-      if (groom.x < meetX) {
-        groom.x = Math.min(meetX, groom.x + 110 * dt);
-      }
-      if (celebrateTimer > 1.25) {
-        state = 'walkback';
-        bride.facingRight = false;
-      }
-    } else if (state === 'walkback') {
-      // Walk back together hand-in-hand across the garden!
-      const walkSpeed = 48;
-      groom.x -= walkSpeed * dt;
-      bride.x = groom.x + 28;
-      if (Math.random() < 0.04) {
-        particles.push({
-          x: (groom.x + bride.x) / 2,
-          y: groundY - 54,
-          vx: (Math.random() - 0.5) * 18,
-          vy: -32 - Math.random() * 20,
-          size: 7,
-          life: 1.5,
-          maxLife: 1.5,
-          kind: 'heart',
-          color: '#c9a554'
-        });
-      }
-      if (bride.x < -30) {
-        // Loop their happy stroll from the right side again
-        groom.x = width + 20;
-        bride.x = groom.x + 28;
-      }
+    } else if (state === 'together') {
+      time += dt; const dir = Math.cos(time * 0.55) >= 0 ? 1 : -1;
+      arch.x = Math.max(115, Math.min(width - 75, arch.x + dir * 12 * dt));
+      bride.x = arch.x + 16; groom.x = bride.x - 20;
     }
-
-    // Render frame
-    ctx.clearRect(0, 0, width, height);
-    drawSkyAndGround();
-
-    if (state === 'approach' || state === 'celebrate' || state === 'walkback') {
-      drawArch(arch.x);
-    }
-
-    hurdles.forEach(drawHurdle);
-
-    if (state === 'idle') {
-      drawGroom(groom.x, groundY, false, true, false, false);
-    } else if (state === 'playing' || state === 'approach') {
-      drawGroom(groom.x, groom.y, groom.grounded, true, false, false);
-      if (state === 'approach') {
-        drawBride(bride.x, groundY, false, false, false);
-      }
-    } else if (state === 'gameover') {
-      drawGroom(groom.x, groom.y, false, true, false, true);
-    } else if (state === 'celebrate') {
-      drawGroom(groom.x, groundY, groom.x < bride.x - 28, true, true, false);
-      drawBride(bride.x, groundY, false, false, true);
-    } else if (state === 'walkback') {
-      drawGroom(groom.x, groundY, true, false, true, false);
-      drawBride(bride.x, groundY, true, false, true);
-    }
-
-    drawParticles(dt);
-
-    requestAnimationFrame(gameLoop);
   }
 
-  requestAnimationFrame(gameLoop);
+  function render() {
+    ctx.clearRect(0, 0, width, height); drawScenery();
+    for (const h of hurdles) drawHurdle(h);
+    if (state === 'approach' || state === 'together') { drawArch(arch.x); drawBride(bride.x, bride.y, state === 'together' ? time * 5 : 0); }
+    const running = (state === 'playing' || state === 'approach' || state === 'together') && groom.grounded;
+    drawGroom(groom.x, groom.y, running, state === 'gameover');
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - (lastTime || now)) / 1000));
+    lastTime = now; update(dt); render(); requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
